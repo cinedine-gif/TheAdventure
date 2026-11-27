@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" role="img" aria-labelledby="title desc">
+  <title id="title">Mundo de los Misterios</title>
+  <desc id="desc">Un mapa secreto con ruinas hundidas, una ciudad mecánica y un portal estelar.</desc>
+  <defs>
+    <linearGradient id="mystery-sky" x2="0" y2="1"><stop stop-color="#142943"/><stop offset=".58" stop-color="#315d71"/><stop offset="1" stop-color="#75628c"/></linearGradient>
+    <linearGradient id="mystery-land" x2=".8" y2="1"><stop stop-color="#9bc7b7"/><stop offset="1" stop-color="#537c7d"/></linearGradient>
+    <pattern id="mystery-glow" width="130" height="95" patternUnits="userSpaceOnUse" fill="#e5efff"><circle cx="20" cy="21" r="2" opacity=".55"/><circle cx="91" cy="68" r="1.5" opacity=".7"/></pattern>
+    <filter id="mystery-shadow" x="-25%" y="-30%" width="150%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".36"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="mystery-island">
+      <path d="M-183 9q-5-53 50-73 34-56 103-35 69-45 126 2 75-15 97 48 73 30 49 85-24 57-94 43-61 42-125 13-72 34-120-10-66 13-84-30-25-34-2-43Z" fill="#b7a688"/>
+      <path d="M-158 7q12-43 55-50 35-43 81-19 53-32 99 6 60-8 76 37 52 22 32 59-18 37-66 31-48 31-95 8-57 26-98-9-51 11-68-22-23-26-16-41Z" fill="url(#mystery-land)"/>
+    </g>
+  </defs>
+  <rect width="1440" height="500" fill="url(#mystery-sky)"/>
+  <rect width="1440" height="500" fill="url(#mystery-glow)"/>
+  <path d="M0 385q90-30 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0" fill="none" stroke="#b0ece1" stroke-opacity=".28" stroke-width="6"/>
+  <path d="M265 286C420 150 570 172 720 222s264 109 455 33" fill="none" stroke="#dccb9b" stroke-opacity=".75" stroke-width="6" stroke-dasharray="3 18" stroke-linecap="round"/>
+  <g filter="url(#mystery-shadow)">
+    <g transform="translate(270 260)"><use href="#mystery-island"/>
+      <path d="M-72 36v-62h31v62m16 0v-87h32v87m15 0v-52h31v52M-90-27h37m28-23h34m10 24h38" fill="#687c75" stroke="#e2d4b0" stroke-width="5"/>
+      <path d="M-79-27v-23h45v23m-6 0v-87l23-18 23 18v87" fill="#849a88" stroke="#d7cba8" stroke-width="5"/>
+      <path d="M-13 5v31m16-31v31m16-31v31" stroke="#3c5960" stroke-width="6"/>
+      <path d="M-128 67q43-18 77 0m104-2q35-17 72 0" fill="none" stroke="#b6e9df" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(720 256)"><use href="#mystery-island"/>
+      <path d="M-95 30V-28l30-23v-35h25v18l22-17v-39h25v24l25-19v-28h27v46l30 20v111Z" fill="#526c73" stroke="#bdc8b7" stroke-width="5"/>
+      <g fill="#f6c76b"><rect x="-72" y="-12" width="12" height="17"/><rect x="-15" y="-27" width="12" height="17"/><rect x="43" y="-3" width="12" height="17"/><rect x="79" y="-36" width="12" height="17"/></g>
+      <circle cx="-6" cy="18" r="35" fill="none" stroke="#e6b959" stroke-width="8"/><circle cx="-6" cy="18" r="8" fill="#e6b959"/>
+      <path d="M-134 69q44-18 79 0m97 0q42-19 81 0" fill="none" stroke="#d5c38e" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1170 257)"><use href="#mystery-island"/>
+      <circle cx="0" cy="-12" r="74" fill="#281f53" stroke="#b384ef" stroke-width="7"/>
+      <circle cx="0" cy="-12" r="51" fill="none" stroke="#64d9e7" stroke-width="5" stroke-dasharray="12 9"/>
+      <path d="m0-45 12 26 29 4-21 20 5 29L0 20l-25 14 5-29-21-20 29-4Z" fill="#f1d887" stroke="#fff5c8" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="-95" cy="-28" r="5" fill="#fff4c2"/><circle cx="98" cy="13" r="4" fill="#fff4c2"/><circle cx="73" cy="-69" r="3" fill="#fff4c2"/>
+      <path d="M-145 71q44-19 83 0m99 0q40-19 80 0" fill="none" stroke="#c7a6ed" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#f0e9ce" font-family="Trebuchet MS, Verdana, sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="270" y="432">RUINAS SUMERGIDAS</text><text x="720" y="432">CIUDAD DE LOS ENGRANAJES</text><text x="1170" y="432">ABISMO DE LAS ESTRELLAS</text></g>
+  <g transform="translate(1350 74)" fill="none" stroke="#d8c6f2" stroke-width="3" opacity=".85"><circle r="30"/><path d="M0-24 6 0 0 24-6 0ZM-24 0 0-6 24 0 0 6Z" fill="#d8c6f2"/><circle r="4" fill="#384e68"/></g>
+</svg>

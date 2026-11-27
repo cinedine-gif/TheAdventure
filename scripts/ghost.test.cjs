@@ -6,6 +6,10 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const sql = fs.readFileSync(path.join(__dirname, "..", "supabase_setup.sql"), "utf8");
+const collisionHelpersSource = html.slice(
+  html.indexOf("    Game.prototype.resolveCircleOverlap = function("),
+  html.indexOf("    Game.prototype.updatePlayer = function(dt)")
+);
 const ghostUpdateSource = html.slice(
   html.indexOf("    Game.prototype.updateBossGhost = function(dt, now)"),
   html.indexOf("    Game.prototype.updateBossTank = function(dt, now)")
@@ -110,6 +114,7 @@ test("the cemetery uses zombies and tombstones while the forest keeps ghosts and
   const context = vm.createContext({
     Game: function() {},
     GAMEPLAY: { enemyHealth: 10, maxEnemies: 8 },
+    ISLANDS: [{}, {}, {}, { world: "terror" }, { world: "terror" }, { world: "terror" }],
     Math: Math,
     clamp: function(value, minimum, maximum) { return Math.max(minimum, Math.min(maximum, value)); },
     rand: function(minimum, maximum) { return minimum + (maximum - minimum) * 0.25; }
@@ -179,7 +184,7 @@ test("cemetery enemies stay still while emerging from the ground", function() {
     Date: { now: function() { return now; } },
     clamp: function(value, minimum, maximum) { return Math.max(minimum, Math.min(maximum, value)); }
   });
-  vm.runInContext(cemeteryEmergenceSource + updateEnemiesSource, context);
+  vm.runInContext(cemeteryEmergenceSource + collisionHelpersSource + updateEnemiesSource, context);
   const game = new context.Game();
   game.player = { x: 300, y: 100, radius: 14, health: 25, maxHealth: 25 };
   game.enemies = [{
@@ -187,6 +192,7 @@ test("cemetery enemies stay still while emerging from the ground", function() {
     lastDamageAt: 0, isCemeteryEnemy: true, isCemeteryEmerging: true, isZombie: true, emergesAt: 9800
   }];
   game.trees = [];
+  game.canvas = { width: 500, height: 300 };
   game.bloodStains = [];
   game.addBloodStain = function(x, y, radius) { this.bloodStains.push({ x: x, y: y, radius: radius }); };
   game.resolveCircleOverlap = function() {};
@@ -281,7 +287,7 @@ test("ghost projectiles remove one health point and online scores accept island 
     Math: Math,
     clamp: function(value, minimum, maximum) { return Math.max(minimum, Math.min(maximum, value)); }
   });
-  vm.runInContext(enemyBulletSource, context);
+  vm.runInContext(collisionHelpersSource + enemyBulletSource, context);
   const game = new context.Game();
   game.enemyBullets = [{ x: 100, y: 100, dir: 0, speed: 0, radius: 7, damage: 1 }];
   game.trees = [];
@@ -295,9 +301,9 @@ test("ghost projectiles remove one health point and online scores accept island 
   game.updateEnemyBullets(0);
 
   assert.equal(game.player.health, 24);
-  assert.match(sql, /island_id integer not null check \(island_id between 0 and 5\)/);
-  assert.match(sql, /add constraint level_scores_island_id_check check \(island_id between 0 and 5\)/);
-  assert.match(sql, /p_island_id not between 0 and 5/);
+  assert.match(sql, /island_id integer not null check \(island_id between 0 and 14\)/);
+  assert.match(sql, /add constraint level_scores_island_id_check check \(island_id between 0 and 14\)/);
+  assert.match(sql, /p_island_id not between 0 and 14/);
   assert.match(html, /\{ id: 4, name: "Cementerio de la Niebla", levels: 10, world: "terror", enemyDamage: 1/);
   assert.match(html, /\{ id: 5, name: "Faro de los Condenados", levels: 10, world: "terror", enemyDamage: 1/);
   assert.match(html, /type: "ghost",[\s\S]*?spawnIntervalMs: 5000,[\s\S]*?shotCooldownMs: 4000,[\s\S]*?ghostShotDamage: 1/);

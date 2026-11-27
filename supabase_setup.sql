@@ -12,7 +12,7 @@ create unique index if not exists profiles_username_lower_unique
 create table if not exists public.level_scores (
   id bigint generated always as identity primary key,
   user_id uuid not null references public.profiles(id) on delete cascade,
-  island_id integer not null check (island_id between 0 and 5),
+  island_id integer not null check (island_id between 0 and 14),
   level_num integer not null check (level_num between 1 and 10),
   score integer not null default 0 check (score >= 0),
   enemies_killed integer not null default 0 check (enemies_killed >= 0),
@@ -24,7 +24,7 @@ create table if not exists public.level_scores (
 alter table public.level_scores
   drop constraint if exists level_scores_island_id_check;
 alter table public.level_scores
-  add constraint level_scores_island_id_check check (island_id between 0 and 5);
+  add constraint level_scores_island_id_check check (island_id between 0 and 14);
 
 alter table public.level_scores add column if not exists best_score integer;
 update public.level_scores set best_score = score where best_score is null;
@@ -120,7 +120,7 @@ begin
   end if;
   if p_island_id is null or p_level_num is null or p_score is null
      or p_enemies_killed is null or p_chests_collected is null
-    or p_island_id not between 0 and 5 or p_level_num not between 1 and 10
+    or p_island_id not between 0 and 14 or p_level_num not between 1 and 10
      or p_score < 0 or p_enemies_killed < 0 or p_chests_collected not between 0 and 6
      or p_score::bigint <> p_enemies_killed::bigint * 10 + p_chests_collected::bigint * 25 then
     raise exception 'Invalid level score';
@@ -191,41 +191,6 @@ using ((select auth.uid()) = user_id);
 
 grant select, insert, update, delete on public.player_progress to authenticated;
 
--- One-time content reset: users who defeated island 3 must replay islands 4-6.
-update public.player_progress as saved
-set progress = jsonb_set(
-  saved.progress,
-  '{progress}',
-  coalesce(saved.progress -> 'progress', '{}'::jsonb) || jsonb_build_object(
-    'islandLevels', coalesce(saved.progress -> 'progress' -> 'islandLevels', '{}'::jsonb) - array['3', '4', '5'],
-    'bossDefeated', coalesce((
-      select jsonb_agg(defeated.boss_id order by defeated.ordinal)
-      from jsonb_array_elements(coalesce(saved.progress -> 'progress' -> 'bossDefeated', '[]'::jsonb))
-        with ordinality as defeated(boss_id, ordinal)
-      where (defeated.boss_id #>> '{}')::integer < 3
-    ), '[]'::jsonb),
-    'unlockedIslands', coalesce((
-      select jsonb_agg(kept.island_id order by kept.island_id)
-      from (
-        select distinct (unlocked.island_value #>> '{}')::integer as island_id
-        from jsonb_array_elements(coalesce(saved.progress -> 'progress' -> 'unlockedIslands', '[]'::jsonb)) as unlocked(island_value)
-        where (unlocked.island_value #>> '{}')::integer between 0 and 3
-        union select 3
-      ) as kept
-    ), '[0, 1, 2, 3]'::jsonb)
-  ),
-  true
-),
-updated_at = now()
-where coalesce(saved.progress -> 'progress' -> 'bossDefeated', '[]'::jsonb) @> '[2]'::jsonb
-  and coalesce((saved.progress -> 'progress' ->> 'islandReplayVersion')::integer, 0) < 1;
-
-update public.player_progress as saved
-set progress = jsonb_set(saved.progress, '{progress,islandReplayVersion}', '1'::jsonb, true),
-    updated_at = now()
-where jsonb_typeof(saved.progress -> 'progress') = 'object'
-  and coalesce((saved.progress -> 'progress' ->> 'islandReplayVersion')::integer, 0) < 1;
-
 create table if not exists public.player_inventory (
   user_id uuid primary key references public.profiles(id) on delete cascade,
   inventory jsonb not null default '{}'::jsonb check (jsonb_typeof(inventory) = 'object'),
@@ -258,7 +223,26 @@ select
   coalesce(sum(s.score), 0)::bigint as total_score,
   count(s.id)::integer as levels_completed,
   coalesce(max(s.best_score), 0)::integer as best_level_score,
-  coalesce(max(s.island_id * 10 + s.level_num), 0)::integer as max_level,
+  greatest(
+    coalesce((
+      select max(case
+        when pp.progress -> 'progress' ->> 'highestLevel' ~ '^[0-9]+$'
+          then (pp.progress -> 'progress' ->> 'highestLevel')::integer
+        else 0
+      end)
+      from public.player_progress pp
+      where pp.user_id = p.id
+    ), 0),
+    coalesce((
+      select max((level_entry.level_key::integer * 10) + (level_entry.level_value #>> '{}')::integer)
+      from public.player_progress pp
+      cross join lateral jsonb_each(coalesce(pp.progress -> 'progress' -> 'islandLevels', '{}'::jsonb))
+        as level_entry(level_key, level_value)
+      where pp.user_id = p.id
+        and level_entry.level_key ~ '^([0-9]|1[0-4])$'
+    ), 0),
+    coalesce(max(s.island_id * 10 + s.level_num), 0)
+  )::integer as max_level,
   coalesce(w.coins, 0)::bigint as coins
 from public.profiles p
 left join public.level_scores s on s.user_id = p.id

@@ -67,6 +67,31 @@ test("an approaching enemy stays outside the player's body", function() {
   assert.ok(Math.hypot(game.player.x - enemy.x, game.player.y - enemy.y) >= 20 - 1e-9);
 });
 
+test("small enemies cannot pass through other enemies", function() {
+  const game = createGame();
+  const blocker = { x: 90, y: 50, radius: 10, speed: 0, damage: 1, lastDamageAt: Date.now() };
+  const enemy = { x: 130, y: 50, radius: 10, speed: 100, damage: 1, lastDamageAt: Date.now() };
+  game.enemies.push(enemy, blocker);
+
+  game.updateEnemies(0.5);
+
+  assert.ok(Math.hypot(enemy.x - blocker.x, enemy.y - blocker.y) >= 20 - 1e-9);
+});
+
+test("small enemies cannot pass through the final boss or fixed props", function() {
+  const game = createGame();
+  const enemy = { x: 130, y: 50, radius: 10, speed: 100, damage: 1, lastDamageAt: Date.now() };
+  game.enemies.push(enemy);
+  game.bossMode = true;
+  game.boss = { x: 90, y: 50, radius: 20, alive: true };
+  game.trees.push({ x: 200, y: 50, radius: 20 });
+
+  game.updateEnemies(0.5);
+
+  assert.ok(Math.hypot(enemy.x - game.boss.x, enemy.y - game.boss.y) >= 30 - 1e-9);
+  assert.ok(Math.hypot(enemy.x - game.trees[0].x, enemy.y - game.trees[0].y) >= 30 - 1e-9);
+});
+
 test("player stops at the final boss body", function() {
   const game = createGame();
   game.bossMode = true;
@@ -76,6 +101,27 @@ test("player stops at the final boss body", function() {
   game.updatePlayer(0.5);
 
   assert.ok(Math.hypot(game.player.x - game.boss.x, game.player.y - game.boss.y) >= 40 - 1e-9);
+});
+
+test("the final boss cannot cross enemies or fixed props", function() {
+  const game = createGame();
+  const enemy = { x: 90, y: 50, radius: 10 };
+  game.enemies.push(enemy);
+  game.trees.push({ x: 200, y: 50, radius: 20 });
+  game.bossMode = true;
+  game.bossConfig = { type: "tank", spawnIntervalMs: 100000 };
+  game.boss = {
+    x: 130, y: 50, radius: 20, speed: 100, alive: true,
+    lastSpawnAt: Date.now(), lastContactAt: Date.now()
+  };
+  game.updateBossTank = function() {
+    this.boss.x -= 50;
+  };
+
+  game.updateBoss(0.5);
+
+  assert.ok(Math.hypot(game.boss.x - enemy.x, game.boss.y - enemy.y) >= 30 - 1e-9);
+  assert.ok(Math.hypot(game.boss.x - game.trees[0].x, game.boss.y - game.trees[0].y) >= 40 - 1e-9);
 });
 
 test("a moving boss cannot overlap the player", function() {

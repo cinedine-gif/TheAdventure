@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" role="img" aria-labelledby="title desc">
+  <title id="title">Mundo Elemental</title>
+  <desc id="desc">Tres territorios extraordinarios: una selva de cristal, un volcán y unas islas bajo la tormenta.</desc>
+  <defs>
+    <linearGradient id="elemental-sky" x2="0" y2="1"><stop stop-color="#243b63"/><stop offset="1" stop-color="#6b91a2"/></linearGradient>
+    <linearGradient id="elemental-ground" x2="0.8" y2="1"><stop stop-color="#98cbb6"/><stop offset="1" stop-color="#4f827d"/></linearGradient>
+    <pattern id="elemental-stars" width="120" height="90" patternUnits="userSpaceOnUse" fill="#fff"><circle cx="18" cy="20" r="2" opacity=".5"/><circle cx="88" cy="61" r="1.5" opacity=".6"/></pattern>
+    <filter id="elemental-shadow" x="-25%" y="-30%" width="150%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="elemental-island">
+      <path d="M-183 9q-5-53 50-73 34-56 103-35 69-45 126 2 75-15 97 48 73 30 49 85-24 57-94 43-61 42-125 13-72 34-120-10-66 13-84-30-25-34-2-43Z" fill="#d2b88a"/>
+      <path d="M-158 7q12-43 55-50 35-43 81-19 53-32 99 6 60-8 76 37 52 22 32 59-18 37-66 31-48 31-95 8-57 26-98-9-51 11-68-22-23-26-16-41Z" fill="url(#elemental-ground)"/>
+    </g>
+  </defs>
+  <rect width="1440" height="500" fill="url(#elemental-sky)"/>
+  <rect width="1440" height="500" fill="url(#elemental-stars)"/>
+  <path d="M0 372q100-35 200 0t200 0 200 0 200 0 200 0 200 0 240 0" fill="none" stroke="#bce8e7" stroke-opacity=".32" stroke-width="7"/>
+  <path d="M260 290C440 126 565 175 720 226s264 113 455 26" fill="none" stroke="#e6d39c" stroke-opacity=".8" stroke-width="6" stroke-dasharray="3 18" stroke-linecap="round"/>
+  <g filter="url(#elemental-shadow)">
+    <g transform="translate(270 257)"><use href="#elemental-island"/>
+      <path d="M-102 21  -84-60 -61 19M-62 30 -39-84 -12 29M-3 17 18-55 43 23M57 28 83-73 104 30" fill="#55d5d0" stroke="#ddffff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-132 39q40-20 68-1m97-4q35-19 67 0" fill="none" stroke="#d7f7e9" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(720 245)"><use href="#elemental-island"/>
+      <path d="M-90 55 0-102 94 55Z" fill="#484c52" stroke="#c4b8a5" stroke-width="5"/>
+      <path d="M-41-20 0-102 43-21 15-34 0-9-13-35Z" fill="#fb7046"/>
+      <path d="M-17-102q-3-31 23-39 24-10 40 9-26-5-34 30m-10 1q-15-29-45-19-20 6-26 24" fill="#dbe4e6" opacity=".65"/>
+      <path d="M-119 67q39-17 72 0m102-1q33-18 70 0" fill="none" stroke="#f2aa6b" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1170 263)"><use href="#elemental-island"/>
+      <path d="M-102-13q5-42 55-36 17-44 70-18 48-12 55 37 37 15 22 47H-95q-30-9-7-30Z" fill="#56697e" stroke="#9eafbf" stroke-width="4"/>
+      <path d="m14 13-29 49h27l-10 40 47-61H20l18-28Z" fill="#ffe36e" stroke="#fff4bb" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-139 64q39-18 73 0m99 5q37-18 75 0" fill="none" stroke="#9fe7e2" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#f4f3df" font-family="Trebuchet MS, Verdana, sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="270" y="430">SELVA DE CRISTAL</text><text x="720" y="430">VOLCÁN DE HIERRO</text><text x="1170" y="430">ARCHIPIÉLAGO DE LAS TORMENTAS</text></g>
+  <g transform="translate(1350 74)" fill="none" stroke="#f3e7bd" stroke-width="3" opacity=".85"><circle r="30"/><path d="M0-24 6 0 0 24-6 0ZM-24 0 0-6 24 0 0 6Z" fill="#f3e7bd"/><circle r="4" fill="#506c82"/></g>
+</svg>

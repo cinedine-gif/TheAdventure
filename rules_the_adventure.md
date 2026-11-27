@@ -26,7 +26,8 @@ Abrir directamente en el navegador haciendo doble clic.
 - Cámara móvil que sigue al jugador, con enemigos de al menos 30 px de diámetro e indicadores de dirección para cofres, enemigos y jefes fuera de pantalla
 - Al iniciar una partida móvil se solicita pantalla completa y orientación horizontal cuando el navegador lo permite; el botón de pantalla completa permite alternarla y salir al menú la cierra
 - Canvas 1280×720, top-down, fondo con rejilla; escala para adaptarse a pantalla
-- Colisión con árboles (obstáculos)
+- Colisiones sólidas entre jugador, enemigos y jefes; los obstáculos circulares del escenario bloquean personajes y disparos
+- Los disparos se comprueban a lo largo de toda su trayectoria: los del jugador impactan enemigos/jefes y los enemigos impactan solo al jugador
 - Partículas y textos de daño flotantes
 - Overlay "Inicia la aventura" antes de cada nivel (pausa el juego)
 - Flash rojo breve al recibir daño
@@ -46,12 +47,27 @@ Abrir directamente en el navegador haciendo doble clic.
 
 
 ### Progresión
-- **6 islas jugables × 10 niveles**: 3 en Mundo Aventura y 3 en Mundo Terror (Bosque Maldito, Cementerio de la Niebla y Faro de los Condenados).
+- **15 islas jugables × 10 niveles**, agrupadas en cinco mundos de tres islas: Aventura, Terror, Invierno, Elemental y Misterios.
+- Cada mundo tiene una ilustración propia en el mapa de progreso.
 - Cada nivel: recoger 6 cofres → parar spawns → matar todos los enemigos → nivel completo
 - Spawns de enemigos más rápidos conforme avanza el nivel (3000ms → 800ms mín.)
-- Daño de enemigos sube por isla (+1 por isla), salvo las tres islas de Mundo Terror, donde los fantasmas hacen 1 de daño
-- Árboles: Mundo Aventura tiene 4 en nivel 1 → 22 en nivel 10; Mundo Terror tiene 12 → 30 y sus arenas de jefe, 14
+- El daño de enemigos se configura por isla; Mundo Terror conserva daño 1 y las islas nuevas tienen dificultad ajustada por perfil
+- Los escenarios nuevos tienen paletas temáticas de nieve, hielo, cristal, volcán, tormenta, ruinas, engranajes y vacío
+- Los enemigos de tipo tirador lanzan proyectiles que se actualizan también en los niveles normales; los muñecos de nieve lanzan bolas de nieve
+- Los renos, escarabajos de lava, cangrejos de tormenta y fragmentos estelares usan embestidas con enfriamiento
 - Popup al completar nivel: desglose de monedas (⚔️ enemigos / 📦 cofres / ⭐ bonus)
+
+### Nuevas islas y jefes
+- **Reino de Invierno — isla 7, Aldea de los Copos**: muñecos de nieve lanzabolas, renos y elfos; jefe Rey de los Copos con ráfagas de bolas de nieve
+- **Isla 8, Bosque de los Renos**: renos que cargan, soldados de juguete y muñecos de nieve; jefe Rodolfo Renegado
+- **Isla 9, Taller de Navidad**: elfos, hombres de jengibre y juguetes; jefe Reina del Hielo con ataque radial
+- **Mundo Elemental — isla 10, Selva de Cristal**: avispas prismáticas, lagartos y guardianes; jefe Reina Esquirla
+- **Isla 11, Volcán de Hierro**: gólems de basalto, murciélagos de ceniza y escarabajos de lava; jefe Bront
+- **Isla 12, Archipiélago de las Tormentas**: cangrejos, rayas eléctricas y marineros; jefe Capitana Tempestad
+- **Mundo de los Misterios — isla 13, Ruinas Sumergidas**: anguilas, torretas de coral y cangrejos ermitaños; jefe Oráculo Abisal
+- **Isla 14, Ciudad de los Engranajes**: rastreadores, torretas y drones; jefe Autómata Regente
+- **Isla 15, Abismo de las Estrellas**: espectros, fragmentos y vigías del vacío; jefe final Nácar
+- Las islas nuevas mantienen 10 niveles y desbloqueo lineal; cada jefe usa ataques configurados, invoca enemigos de su isla y tiene su propia apariencia temática
 
 ### Economía
 - 🪙 Monedas: 1 por enemigo eliminado, 5 por cofre, 10 de bonus al completar nivel
@@ -61,29 +77,31 @@ Abrir directamente en el navegador haciendo doble clic.
 - Las recompensas se pueden acumular sin conexión y se reenvían al reconectar, volver a la ventana, abrir la tienda o iniciar sesión
 - Las compras online entregan skins, vidas, bombas o dinamita solo cuando Supabase confirma el gasto; los reenvíos no duplican cargos ni artículos
 - Monedas, checkpoints e inventario se sincronizan por separado mediante `player_wallets`, `player_progress` y `player_inventory`
-- `player_progress` guarda el último checkpoint por usuario: niveles completados, islas desbloqueadas, jefes derrotados, salud y reto diario
+- `player_progress` guarda el último checkpoint por usuario: niveles completados, islas desbloqueadas, jefes derrotados, nivel máximo histórico, salud y reto diario
 - `player_inventory` guarda skins, vidas, bombas y dinamita; las compras confirmadas y los consumos se sincronizan sin guardar la fase en curso
 - El checkpoint se sube solo al completar un nivel o derrotar un jefe. La fase en curso no se sube; en otro dispositivo se abre desde el principio del siguiente nivel pendiente
-- Al actualizar, las cuentas que derrotaron al jefe de Isla 3 repiten las islas 4, 5 y 6: se borran sus niveles y jefes de esas islas y se conserva Isla 4 desbloqueada, sin tocar monedas ni inventario
 - El progreso invitado no se migra al iniciar sesión: el primer snapshot se envía al completar un nivel o derrotar un jefe. Las escrituras fallidas quedan en `lahistoria_progress_pending_<userId>` y se reintentan al reconectar o iniciar sesión
 - **Reto diario**: eliminar 50 enemigos en un mismo nivel para ganar 100 monedas extra; se puede cobrar una vez al día
 - El premio del reto diario aparece en el resumen al completar el nivel
 
 ### Cuentas online y clasificación 🔧
 - Integración frontend preparada con Supabase Auth: registro con correo/contraseña, alias público, inicio y cierre de sesión, y restablecimiento de contraseña por correo
-- Clasificación pública con puntos acumulados por jugador y su nivel máximo alcanzado (1-60: Cementerio de la Niebla/nivel 1 = 41; Faro de los Condenados/nivel 1 = 51)
+- Clasificación pública con puntos acumulados por jugador y su nivel máximo alcanzado (1-150: 15 islas × 10 niveles)
 - Cada intento con sesión iniciada suma 10 puntos por enemigo y 25 por cofre, también al repetir niveles, perder una vida, salir al menú o combatir jefes; sin bajas ni cofres no se generan puntos
 - Los puntos se guardan localmente durante el intento y se envían al detenerlo; los pendientes se recuperan tras recargar y se reintentan al iniciar sesión, recuperar conexión o abrir la clasificación
 - Cada intento tiene un identificador único para que los reenvíos no dupliquen puntos; el récord de cada nivel se conserva por separado
 - Monedero por cuenta en `player_wallets`, con transacciones atómicas en `coin_transactions`; no se permite gastar más saldo del disponible, aunque se usen varios dispositivos
-- Esquema y políticas de acceso en `supabase_setup.sql`
-- Para activar o actualizar el servicio: ejecutar todo `supabase_setup.sql` en Supabase (también si ya estaba instalado, para crear `player_progress` y `player_inventory`) y añadir `https://theadventure.neocities.org` y `http://127.0.0.1:8000/**` a las URLs permitidas de redirección de Auth
+- Esquema y políticas de acceso completas en `supabase_setup.sql`
+- Para activar o actualizar el servicio: ejecutar `supabase_setup.sql` en Supabase y añadir `https://theadventure.neocities.org` y `http://127.0.0.1:8000/**` a las URLs permitidas de redirección de Auth
+- Añadir `https://theadventure.neocities.org` y `http://127.0.0.1:8000/**` a las URLs permitidas de redirección de Auth
 - La actualización conserva los puntos ya registrados; no puede recuperar intentos antiguos descartados por la regla anterior de guardar solo el récord
 - Pruebas locales del monedero, sin dependencias adicionales: `node --test scripts/wallet.test.cjs`
 - Pruebas de aparición, disparos y daño del fantasma: `node --test scripts/ghost.test.cjs`
 - Pruebas de cámara móvil, indicadores y compatibilidad de pantalla completa: `node --test scripts/mobile.test.cjs`
 - Pruebas de manifest, icono y service worker PWA: `node --test scripts/pwa.test.cjs`
 - Pruebas de salida al menú y jugadores online: `node --test scripts/menu-online.test.cjs`
+- Pruebas de reinicio de mapas y conservación de nivel, monedas e inventario: `node --test scripts/reset-progress.test.cjs`
+- Pruebas de la expansión de islas, enemigos y jefes: `node --test scripts/expansion.test.cjs`
 
 ### Usuarios, monedas y sincronización
 - **Sin sesión:** las monedas pertenecen al navegador y se guardan en `lahistoria_coins`; no se recuperan al cambiar de dispositivo
@@ -100,7 +118,7 @@ Abrir directamente en el navegador haciendo doble clic.
 - **Checkpoints:** `player_progress` solo se actualiza al completar nivel o jefe. La fase actual no se sube; otro dispositivo comienza desde el principio del siguiente nivel pendiente
 - **Inventario:** compras y consumos actualizan `player_inventory` por separado para que skins, vidas, bombas y dinamita estén disponibles en otros dispositivos
 - **Reintentos:** cada checkpoint pendiente se conserva en `lahistoria_progress_pending_<userId>` y se reenvía al iniciar sesión o recuperar conexión
-- **Reiniciar progreso:** borra el checkpoint de la cuenta o el progreso local de invitado; no borra el monedero ni las puntuaciones de clasificación, y no devuelve el coste de compras ya confirmadas
+- **Reiniciar progreso:** reinicia solo el avance de los mapas (islas desbloqueadas, niveles completados y jefes derrotados). Conserva nivel máximo histórico, puntos de clasificación, monedas, skins, vidas y objetos, tanto con cuenta como en modo invitado
 
 ### Tienda
 - **Mi taquilla**: skins ya desbloqueadas (cambiar skin)
@@ -117,22 +135,27 @@ Abrir directamente en el navegador haciendo doble clic.
 - Vidas mostradas en HUD: `❤️ Vidas: N`
 
 ### Jefes de las islas jugables ✅
-- Cada jefe aparece al completar el nivel 10 de su isla y tiene barra de vida propia en el HUD
+- Cada jefe aparece al completar el nivel 10 de su isla y tiene barra de vida propia en el HUD; hay 15 jefes
 - **Isla 1 — Gran Tanque**: 500 HP; persigue al jugador y genera minitanques que disparan
 - **Isla 2 — Barco Pirata**: 500 HP; patrulla horizontalmente, dispara cañonazos en arco y genera piratas menores
 - **Isla 3 — Kraken Abisal**: 500 HP; se desplaza por el mapa, ataca con tentáculos y genera peces enemigos
-- **Isla 4 — Espectro del Bosque**, **isla 5 — Espectro del Cementerio** e **isla 6 — Espectro del Faro**: 500 HP; se mantienen a distancia, invocan un fantasma pequeño cada 5 segundos y disparan un proyectil cada 4 segundos. Fantasmas y proyectiles hacen 1 de daño
-- Las arenas de jefe de Mundo Terror tienen 14 árboles y no tienen cofres; los árboles bloquean los disparos
+- **Isla 4 — Espectro del Bosque**: 500 HP; se mantiene a distancia, invoca fantasmas y dispara proyectiles
+- **Isla 5 — Zombi Colosal**: 500 HP; invoca enemigos, ataca cuerpo a cuerpo y lanza una ráfaga de proyectiles de sangre
+- **Isla 6 — Conde del Faro**: 600 HP; variante rápida del zombi, con ataques cercanos y proyectiles
+- **Islas 7–9**: Rey de los Copos, Rodolfo Renegado y Reina del Hielo; bolas de nieve, embestidas y ráfagas radiales
+- **Islas 10–14**: Reina Esquirla, Bront, Capitana Tempestad, Oráculo Abisal y Autómata Regente; alternan proyectiles, movimiento especial e invocación de enemigos de su isla
+- **Isla 15 — Nácar**: jefe final del Abismo de las Estrellas, con 950 HP, patrón radial y refuerzos del vacío
+- Las arenas de jefe desde Mundo Terror en adelante tienen 14 obstáculos y no tienen cofres; los obstáculos bloquean los disparos
 - Al derrotar a un jefe se desbloquea la siguiente isla; derrotar al jefe final marca la última isla como completada
 
 ### Enemigos diferenciados por isla ✅
 - **Isla 1**: enemigos estándar circulares
 - **Isla 2**: enemigos más rápidos con movimiento en zigzag
 - **Isla 3**: enemigos más resistentes con apariciones en grupos
-- **Mundo Terror**: las tres islas usan fantasmas errantes, con el mismo comportamiento provisional mientras se diseñan sus diferencias
+- **Mundo Terror**: fantasmas en el bosque, zombis y esqueletos que emergen en el cementerio, y vampiros en el faro
 
 ### Mapa de progreso / Islas
-- Pantalla con las seis islas jugables agrupadas por mundo y desbloqueo consecutivo tras derrotar a cada jefe
+- Pantalla con las 15 islas agrupadas en cinco mundos de tres islas, cada uno con mapa ilustrado y desbloqueo consecutivo tras derrotar a cada jefe
 - Click en dot completado → rejugar ese nivel (modo replay)
 - Click en isla completada (jefe derrotado) → rejugar desde nivel 1
 - Click en isla con jefe pendiente → ir directamente al jefe
@@ -175,7 +198,7 @@ Abrir directamente en el navegador haciendo doble clic.
 ### Pulido visual
 - [ ] Transición de pantalla entre niveles (fade)
 - [ ] Animación de apertura de cofre
-- [ ] Pantalla de victoria final al terminar las 6 islas jugables + jefes
+- [ ] Pantalla de victoria final al terminar las 15 islas jugables + jefes
 
 ---
 
@@ -200,6 +223,7 @@ BOSS_CONFIGS[0] = { type:"tank", health:500, spawnIntervalMs:10000, spawnCount:3
 BOSS_CONFIGS[1] = { type:"pirate", health:500, patrolSpeed:82, spawnIntervalMs:8000, cannonCooldownMs:5000, ... }
 BOSS_CONFIGS[2] = { type:"kraken", health:500, fishSpawnIntervalMs:6200, tentacleSpawnMs:4000, tentacleDamage:2, ... }
 BOSS_CONFIGS[3] = { type:"ghost", health:500, spawnIntervalMs:5000, shotCooldownMs:4000, ghostShotDamage:1, miniDamage:1, ... }
+BOSS_CONFIGS[6..14] = { type:"expansion", visual, behavior, attackPattern, health, ... }
 ```
 
 ---

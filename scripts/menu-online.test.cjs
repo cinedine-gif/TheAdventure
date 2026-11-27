@@ -59,6 +59,8 @@ test("menu exit and online player presence work", async function() {
   assert.match(sql, /Users can read their progress[\s\S]*?auth\.uid\(\)\) = user_id/);
   assert.match(sql, /create table if not exists public\.player_inventory/);
   assert.match(sql, /Users can read their inventory[\s\S]*?auth\.uid\(\)\) = user_id/);
+  assert.match(sql, /from public\.player_progress pp[\s\S]*jsonb_each\(coalesce\(pp\.progress -> 'progress' -> 'islandLevels'/);
+  assert.match(sql, /coalesce\(max\(s\.island_id \* 10 \+ s\.level_num\), 0\)/);
   assert.match(html, /function saveOnlineProgressCheckpoint\(\)/);
   assert.match(html, /from\("player_progress"\)\.upsert/);
   assert.match(html, /from\("player_inventory"\)\.upsert/);
@@ -224,7 +226,7 @@ test("menu exit and online player presence work", async function() {
   assert.equal(String(rows[3].children[0].children[0].textContent), "4");
 });
 
-test("legacy accounts replay islands four to six once after clearing island three", function() {
+test("progress normalization preserves completed island levels without a forced replay", function() {
   const context = vm.createContext({
     GAMEPLAY: { startingLives: 3 },
     PLAYER_START: { maxHealth: 25 },
@@ -242,17 +244,16 @@ test("legacy accounts replay islands four to six once after clearing island thre
     lives: 2, bombs: 4, dynamite: 5, playerHealth: 13
   };
 
-  const migrated = context.normalizeProgress(legacyProgress);
-  assert.deepEqual(JSON.parse(JSON.stringify(migrated.unlockedIslands)), [0, 1, 2, 3]);
-  assert.deepEqual(JSON.parse(JSON.stringify(migrated.islandLevels)), { "0": 10, "2": 10 });
-  assert.deepEqual(JSON.parse(JSON.stringify(migrated.bossDefeated)), [0, 1, 2]);
-  assert.equal(migrated.lives, 2);
-  assert.equal(migrated.bombs, 4);
-  assert.equal(migrated.dynamite, 5);
-  assert.equal(migrated.playerHealth, 13);
-  assert.equal(migrated.islandReplayVersion, 1);
-
-  const alreadyMigrated = context.normalizeProgress(Object.assign({}, legacyProgress, { islandReplayVersion: 1 }));
-  assert.equal(alreadyMigrated.islandLevels["3"], 10);
-  assert.match(sql, /bossDefeated[^;]*@> '\[2\]'/);
+  const normalized = context.normalizeProgress(legacyProgress);
+  assert.deepEqual(JSON.parse(JSON.stringify(normalized.unlockedIslands)), [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(JSON.parse(JSON.stringify(normalized.islandLevels)), legacyProgress.islandLevels);
+  assert.deepEqual(JSON.parse(JSON.stringify(normalized.bossDefeated)), [0, 1, 2, 3, 4, 5]);
+  assert.equal(normalized.lives, 2);
+  assert.equal(normalized.bombs, 4);
+  assert.equal(normalized.dynamite, 5);
+  assert.equal(normalized.playerHealth, 13);
+  assert.equal(normalized.islandReplayVersion, undefined);
+  assert.doesNotMatch(html, /islandReplayVersion/);
+  assert.doesNotMatch(sql, /One-time content reset|islandReplayVersion|least\(coalesce\(max\(case when s\.island_id between 0 and 2[\s\S]*?30\)/);
+  assert.match(sql, /coalesce\(max\(s\.island_id \* 10 \+ s\.level_num\), 0\)/);
 });

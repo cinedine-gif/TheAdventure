@@ -1,5 +1,15 @@
-const CACHE_NAME = "the-adventure-v3";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "the-adventure-v6";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./world-map.svg",
+  "./world-terror-map.svg",
+  "./world-winter-map.svg",
+  "./world-elemental-map.svg",
+  "./world-mysteries-map.svg"
+];
 
 self.addEventListener("install", function(event) {
   event.waitUntil(

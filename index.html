@@ -343,6 +343,27 @@
     }
     .world-map--terror .world-heading h3 { color: #344b43; }
     .world-map--terror .world-map-art { border-color: rgba(86, 75, 58, 0.72); background: #344e50; }
+    .world-map--winter {
+      border-color: #8db9d0;
+      background: linear-gradient(155deg, rgba(235, 249, 255, 0.96), rgba(190, 224, 242, 0.96));
+    }
+    .world-map--winter .world-heading h3 { color: #24536c; }
+    .world-map--winter .world-map-art { border-color: rgba(36, 83, 108, 0.4); background: #b7dff0; }
+    .world-map--winter .island-card { background: rgba(246, 252, 255, 0.94); border-color: #8db9d0; }
+    .world-map--elemental {
+      border-color: #9274b7;
+      background: linear-gradient(155deg, rgba(239, 230, 255, 0.96), rgba(211, 197, 237, 0.96));
+    }
+    .world-map--elemental .world-heading h3 { color: #483366; }
+    .world-map--elemental .world-map-art { border-color: rgba(72, 51, 102, 0.5); background: #5b7c9a; }
+    .world-map--elemental .island-card { background: rgba(250, 247, 255, 0.94); border-color: #9274b7; }
+    .world-map--mysteries {
+      border-color: #548b91;
+      background: linear-gradient(155deg, rgba(221, 246, 241, 0.97), rgba(183, 221, 221, 0.96));
+    }
+    .world-map--mysteries .world-heading h3 { color: #24555b; }
+    .world-map--mysteries .world-map-art { border-color: rgba(36, 85, 91, 0.5); background: #24485a; }
+    .world-map--mysteries .island-card { background: rgba(245, 253, 249, 0.94); border-color: #70a2a3; }
     .horror-islands-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .world-map--terror .preview-island-card {
       cursor: default;
@@ -937,6 +958,21 @@
         <img class="world-map-art" src="./world-terror-map.svg" alt="Mapa oscuro con un bosque maldito, un cementerio y un faro abandonado" />
         <div id="terror-islands-grid" class="islands-grid horror-islands-grid"></div>
       </div>
+      <div class="world-map world-map--winter" aria-labelledby="winter-world-title">
+        <div class="world-heading"><h3 id="winter-world-title">Reino de Invierno</h3></div>
+        <img class="world-map-art" src="./world-winter-map.svg" alt="Mapa nevado con la aldea de los copos, el bosque de los renos y el taller de Navidad" />
+        <div id="winter-islands-grid" class="islands-grid"></div>
+      </div>
+      <div class="world-map world-map--elemental" aria-labelledby="elemental-world-title">
+        <div class="world-heading"><h3 id="elemental-world-title">Mundo Elemental</h3></div>
+        <img class="world-map-art" src="./world-elemental-map.svg" alt="Mapa de la selva de cristal, el volcán de hierro y el archipiélago de las tormentas" />
+        <div id="elemental-islands-grid" class="islands-grid"></div>
+      </div>
+      <div class="world-map world-map--mysteries" aria-labelledby="mysteries-world-title">
+        <div class="world-heading"><h3 id="mysteries-world-title">Mundo de los Misterios</h3></div>
+        <img class="world-map-art" src="./world-mysteries-map.svg" alt="Mapa de ruinas sumergidas, la ciudad de los engranajes y el abismo de las estrellas" />
+        <div id="mysteries-islands-grid" class="islands-grid"></div>
+      </div>
       <div class="islands-actions">
         <button id="btn-islands-back">Volver al menú</button>
         <button id="btn-reset" class="btn-reset-progress" type="button" title="Reiniciar progreso">Reiniciar progreso</button>
@@ -1007,11 +1043,11 @@
   <div id="confirm-modal" class="confirm-overlay hidden">
     <div class="confirm-box">
       <span class="confirm-icon-big">⚠️</span>
-      <h3>¿Reiniciar todo el progreso?</h3>
-      <p>Perderás todas las monedas, skins, vidas y avance en las islas.<br>Esta acción no se puede deshacer.</p>
+      <h3>¿Reiniciar el avance de los mapas?</h3>
+      <p>Se bloquearán de nuevo las islas y se borrarán sus niveles y jefes derrotados. Tu nivel máximo, puntos, monedas, skins y objetos se conservarán.</p>
       <div class="confirm-actions">
         <button id="btn-confirm-cancel" class="confirm-cancel">Cancelar</button>
-        <button id="btn-confirm-ok" class="btn-danger">Sí, borrar todo</button>
+        <button id="btn-confirm-ok" class="btn-danger">Sí, reiniciar mapas</button>
       </div>
     </div>
   </div>
@@ -1059,7 +1095,16 @@
       { id: 2, name: "Isla 3", levels: 10 },
       { id: 3, name: "Bosque Maldito", levels: 10, world: "terror", enemyDamage: 1, description: "Un bosque oscuro donde los fantasmas errantes acechan entre los árboles." },
       { id: 4, name: "Cementerio de la Niebla", levels: 10, world: "terror", enemyDamage: 1, description: "Un camposanto hundido junto a una vieja cripta, donde las campanas suenan sin viento." },
-      { id: 5, name: "Faro de los Condenados", levels: 10, world: "terror", enemyDamage: 1, description: "Un faro abandonado vigila acantilados oscuros y guía barcos que ya no tienen tripulación." }
+      { id: 5, name: "Faro de los Condenados", levels: 10, world: "terror", enemyDamage: 1, description: "Un faro abandonado vigila acantilados oscuros y guía barcos que ya no tienen tripulación." },
+      { id: 6, name: "Aldea de los Copos", levels: 10, world: "winter", theme: "snow", enemyDamage: 2, treeBase: 10, description: "Una aldea navideña cubierta de nieve, defendida por muñecos de nieve lanzabolas." },
+      { id: 7, name: "Bosque de los Renos", levels: 10, world: "winter", theme: "snow", enemyDamage: 2, treeBase: 10, description: "Renos veloces y soldados de juguete patrullan un bosque de pinos nevados." },
+      { id: 8, name: "Taller de Navidad", levels: 10, world: "winter", theme: "ice", enemyDamage: 2, treeBase: 8, description: "El taller se ha congelado y sus elfos, juguetes y dulces han cobrado vida." },
+      { id: 9, name: "Selva de Cristal", levels: 10, world: "elemental", theme: "crystal", enemyDamage: 2, treeBase: 8, description: "Avispas prismáticas y guardianes de musgo protegen una jungla de cuarzo." },
+      { id: 10, name: "Volcán de Hierro", levels: 10, world: "elemental", theme: "volcano", enemyDamage: 2, treeBase: 7, description: "Entre ceniza y lava despiertan gólems de basalto y escarabajos ardientes." },
+      { id: 11, name: "Archipiélago de las Tormentas", levels: 10, world: "elemental", theme: "storm", enemyDamage: 2, treeBase: 8, description: "Rayas eléctricas y cangrejos de pinza acechan entre ruinas azotadas por el viento." },
+      { id: 12, name: "Ruinas Sumergidas", levels: 10, world: "mysteries", theme: "ruins", enemyDamage: 2, treeBase: 9, description: "Anguilas, corales vivientes y cangrejos ermitaños custodian la ciudad hundida." },
+      { id: 13, name: "Ciudad de los Engranajes", levels: 10, world: "mysteries", theme: "gears", enemyDamage: 2, treeBase: 9, description: "Rastreadores y torretas mecánicas vigilan una ciudad que nunca deja de girar." },
+      { id: 14, name: "Abismo de las Estrellas", levels: 10, world: "mysteries", theme: "void", enemyDamage: 3, treeBase: 6, description: "Fragmentos celestes y sombras del vacío anuncian el último desafío." }
     ];
 
     const SKINS = {
@@ -1161,6 +1206,69 @@
         radius: 14,
         isVampire: true,
         colors: ["#491b2a", "#682333", "#37243e"]
+      },
+      6: {
+        variants: [
+          { type: "snowman", movementType: "chase", speed: 36, health: 22, radius: 17, isShooter: true, shotCooldownMs: 2600, bulletSpeed: 190, bulletDamage: 1, bulletColor: "#b9edff", projectileType: "snowball", colors: ["#f3fbff"] },
+          { type: "reindeer", movementType: "charge", speed: 43, chargeSpeed: 155, chargeDurationMs: 520, chargeCooldownMs: 2600, health: 18, radius: 15, colors: ["#9a6037"] },
+          { type: "elf", movementType: "zigzag", speed: 67, health: 12, radius: 12, zigzagAmp: 0.9, zigzagFreq: 0.014, colors: ["#c52f3b", "#238653"] }
+        ]
+      },
+      7: {
+        variants: [
+          { type: "reindeer", movementType: "charge", speed: 46, chargeSpeed: 170, chargeDurationMs: 560, chargeCooldownMs: 2500, health: 20, radius: 16, colors: ["#8b542f"] },
+          { type: "toySoldier", movementType: "zigzag", speed: 62, health: 16, radius: 13, zigzagAmp: 0.55, zigzagFreq: 0.01, colors: ["#c42d3c", "#2555a4"] },
+          { type: "snowman", movementType: "chase", speed: 34, health: 22, radius: 17, isShooter: true, shotCooldownMs: 2800, bulletSpeed: 185, bulletDamage: 1, bulletColor: "#b9edff", projectileType: "snowball", colors: ["#f3fbff"] }
+        ]
+      },
+      8: {
+        variants: [
+          { type: "elf", movementType: "zigzag", speed: 72, health: 13, radius: 12, zigzagAmp: 0.8, zigzagFreq: 0.016, colors: ["#c52f3b", "#238653"] },
+          { type: "gingerbread", movementType: "chase", speed: 48, health: 18, radius: 14, colors: ["#a85e2a"] },
+          { type: "toySoldier", movementType: "chase", speed: 42, health: 19, radius: 14, isShooter: true, shotCooldownMs: 3000, bulletSpeed: 210, bulletDamage: 1, bulletColor: "#e8d7ff", colors: ["#b52e42"] }
+        ]
+      },
+      9: {
+        variants: [
+          { type: "crystalWasp", movementType: "zigzag", speed: 72, health: 12, radius: 12, zigzagAmp: 0.8, zigzagFreq: 0.016, colors: ["#67e8f9", "#c4b5fd"] },
+          { type: "mossGuardian", movementType: "chase", speed: 30, health: 30, radius: 18, colors: ["#65874e"] },
+          { type: "crystalLizard", movementType: "chase", speed: 54, health: 17, radius: 14, colors: ["#38bdf8", "#a78bfa"] }
+        ]
+      },
+      10: {
+        variants: [
+          { type: "basaltGolem", movementType: "chase", speed: 31, health: 34, radius: 19, colors: ["#57534e", "#78716c"] },
+          { type: "ashBat", movementType: "zigzag", speed: 76, health: 12, radius: 12, zigzagAmp: 0.9, zigzagFreq: 0.018, colors: ["#44403c"] },
+          { type: "lavaBeetle", movementType: "charge", speed: 42, chargeSpeed: 150, chargeDurationMs: 500, chargeCooldownMs: 2500, health: 20, radius: 15, colors: ["#ea580c"] }
+        ]
+      },
+      11: {
+        variants: [
+          { type: "stormCrab", movementType: "charge", speed: 42, chargeSpeed: 148, chargeDurationMs: 520, chargeCooldownMs: 2500, health: 23, radius: 16, colors: ["#ea8b33"] },
+          { type: "electricRay", movementType: "zigzag", speed: 48, health: 16, radius: 16, isShooter: true, shotCooldownMs: 2700, bulletSpeed: 220, bulletDamage: 1, bulletColor: "#fde047", colors: ["#2563eb"] },
+          { type: "stormSailor", movementType: "chase", speed: 51, health: 18, radius: 14, colors: ["#64748b"] }
+        ]
+      },
+      12: {
+        variants: [
+          { type: "ruinEel", movementType: "zigzag", speed: 68, health: 15, radius: 13, zigzagAmp: 0.7, zigzagFreq: 0.014, colors: ["#14b8a6"] },
+          { type: "coralTurret", movementType: "chase", speed: 28, health: 24, radius: 16, isShooter: true, shotCooldownMs: 3200, bulletSpeed: 190, bulletDamage: 1, bulletColor: "#fb7185", colors: ["#fb7185"] },
+          { type: "hermitCrab", movementType: "chase", speed: 37, health: 28, radius: 17, colors: ["#d97706"] }
+        ]
+      },
+      13: {
+        variants: [
+          { type: "clockworkCrawler", movementType: "chase", speed: 55, health: 19, radius: 14, colors: ["#94a3b8"] },
+          { type: "gearTurret", movementType: "chase", speed: 26, health: 25, radius: 16, isShooter: true, shotCooldownMs: 2800, bulletSpeed: 235, bulletDamage: 1, bulletColor: "#fbbf24", colors: ["#64748b"] },
+          { type: "repairDrone", movementType: "zigzag", speed: 58, health: 14, radius: 12, zigzagAmp: 0.5, zigzagFreq: 0.012, colors: ["#38bdf8"] }
+        ]
+      },
+      14: {
+        variants: [
+          { type: "voidWisp", movementType: "zigzag", speed: 70, health: 15, radius: 13, zigzagAmp: 0.8, zigzagFreq: 0.015, colors: ["#c084fc"] },
+          { type: "starShard", movementType: "charge", speed: 48, chargeSpeed: 180, chargeDurationMs: 440, chargeCooldownMs: 2200, health: 18, radius: 14, colors: ["#f0abfc"] },
+          { type: "voidWatcher", movementType: "chase", speed: 35, health: 21, radius: 16, isShooter: true, shotCooldownMs: 2300, bulletSpeed: 250, bulletDamage: 2, bulletColor: "#a78bfa", colors: ["#7c3aed"] }
+        ]
       }
     };
 
@@ -1266,7 +1374,18 @@
       bossSpeed: 26,
       spawnIntervalMs: 4300
     });
-    const BOSS_CONFIGS = [BOSS_ISLAND_1, BOSS_ISLAND_2, BOSS_ISLAND_3, BOSS_ISLAND_4, BOSS_ISLAND_5, BOSS_ISLAND_6];
+    const BOSS_EXPANSION_CONFIGS = [
+      { type: "expansion", visual: "snowman", hudName: "⛄ Rey de los Copos", bodyRadius: 58, health: 650, bossSpeed: 24, behavior: "retreat", keepDistance: 230, attackPattern: "fan", shotCooldownMs: 2500, projectileSpeed: 220, projectileDamage: 1, projectileColor: "#b9edff", projectileType: "snowball", spawnIntervalMs: 6500, contactDamage: 2 },
+      { type: "expansion", visual: "reindeer", hudName: "🦌 Rodolfo Renegado", bodyRadius: 56, health: 700, bossSpeed: 27, behavior: "charge", chargeSpeed: 175, chargeDurationMs: 650, chargeCooldownMs: 3000, attackPattern: "aimed", shotCooldownMs: 3600, projectileSpeed: 210, projectileDamage: 2, projectileColor: "#ef4444", spawnIntervalMs: 7000, contactDamage: 2 },
+      { type: "expansion", visual: "ice", hudName: "❄️ Reina del Hielo", bodyRadius: 56, health: 720, bossSpeed: 25, behavior: "retreat", keepDistance: 240, attackPattern: "radial", shotCooldownMs: 3300, projectileSpeed: 205, projectileDamage: 1, projectileColor: "#a5f3fc", spawnIntervalMs: 6000, contactDamage: 2 },
+      { type: "expansion", visual: "crystal", hudName: "💎 Reina Esquirla", bodyRadius: 60, health: 740, bossSpeed: 29, behavior: "chase", attackPattern: "fan", shotCooldownMs: 2900, projectileSpeed: 225, projectileDamage: 2, projectileColor: "#67e8f9", spawnIntervalMs: 6500, contactDamage: 2 },
+      { type: "expansion", visual: "basalt", hudName: "🌋 Bront, Coloso Ígneo", bodyRadius: 66, health: 800, bossSpeed: 21, behavior: "charge", chargeSpeed: 145, chargeDurationMs: 700, chargeCooldownMs: 3200, attackPattern: "radial", shotCooldownMs: 3600, projectileSpeed: 190, projectileDamage: 2, projectileColor: "#fb923c", spawnIntervalMs: 7000, contactDamage: 3 },
+      { type: "expansion", visual: "storm", hudName: "⚡ Capitana Tempestad", bodyRadius: 58, health: 780, bossSpeed: 32, behavior: "patrol", attackPattern: "fan", shotCooldownMs: 2600, projectileSpeed: 230, projectileDamage: 2, projectileColor: "#fde047", spawnIntervalMs: 6500, contactDamage: 2 },
+      { type: "expansion", visual: "oracle", hudName: "🔱 Oráculo Abisal", bodyRadius: 62, health: 820, bossSpeed: 25, behavior: "retreat", keepDistance: 250, attackPattern: "fan", shotCooldownMs: 2700, projectileSpeed: 215, projectileDamage: 2, projectileColor: "#fb7185", spawnIntervalMs: 6000, contactDamage: 2 },
+      { type: "expansion", visual: "gear", hudName: "⚙️ Autómata Regente", bodyRadius: 64, health: 860, bossSpeed: 24, behavior: "chase", attackPattern: "aimed", shotCooldownMs: 2200, projectileSpeed: 260, projectileDamage: 2, projectileColor: "#fbbf24", spawnIntervalMs: 5800, contactDamage: 2 },
+      { type: "expansion", visual: "void", hudName: "🌌 Nácar, Devoradora de Mundos", bodyRadius: 68, health: 950, bossSpeed: 29, behavior: "retreat", keepDistance: 220, attackPattern: "radial", shotCooldownMs: 2300, projectileSpeed: 245, projectileDamage: 2, projectileColor: "#c084fc", spawnIntervalMs: 5500, contactDamage: 3 }
+    ];
+    const BOSS_CONFIGS = [BOSS_ISLAND_1, BOSS_ISLAND_2, BOSS_ISLAND_3, BOSS_ISLAND_4, BOSS_ISLAND_5, BOSS_ISLAND_6].concat(BOSS_EXPANSION_CONFIGS);
 
     // ── STATE ──────────────────────────────────────────────
     function toInt(value, fallback) {
@@ -1279,17 +1398,24 @@
         unlockedIslands: [0], islandLevels: {}, bossDefeated: [],
         lives: GAMEPLAY.startingLives, bombs: 0, dynamite: 0,
         playerHealth: PLAYER_START.maxHealth, daily50BonusLastClaim: "",
-        coinPurchaseReceipts: [], islandReplayVersion: 1
+        coinPurchaseReceipts: []
       };
     }
 
     function normalizeProgress(progress) {
-      var hasIslandReplayVersion = !!progress && Object.prototype.hasOwnProperty.call(progress, "islandReplayVersion");
       progress = Object.assign(createDefaultProgress(), progress && typeof progress === "object" ? progress : {});
       progress.unlockedIslands = Array.isArray(progress.unlockedIslands) ? progress.unlockedIslands : [0];
       progress.islandLevels = progress.islandLevels && typeof progress.islandLevels === "object"
         ? Object.assign({}, progress.islandLevels)
         : {};
+      progress.highestLevel = Math.max(0, toInt(progress.highestLevel, 0));
+      Object.keys(progress.islandLevels).forEach(function(islandKey) {
+        if (!/^(?:[0-9]|1[0-4])$/.test(islandKey)) return;
+        var completedLevel = toInt(progress.islandLevels[islandKey], 0);
+        if (completedLevel > 0) {
+          progress.highestLevel = Math.max(progress.highestLevel, Number(islandKey) * 10 + completedLevel);
+        }
+      });
       progress.bossDefeated = Array.isArray(progress.bossDefeated) ? progress.bossDefeated : [];
       progress.lives = Math.max(0, toInt(progress.lives, GAMEPLAY.startingLives));
       progress.bombs = Math.max(0, toInt(progress.bombs, 0));
@@ -1297,19 +1423,13 @@
       progress.playerHealth = clamp(toInt(progress.playerHealth, PLAYER_START.maxHealth), 0, PLAYER_START.maxHealth);
       progress.daily50BonusLastClaim = typeof progress.daily50BonusLastClaim === "string" ? progress.daily50BonusLastClaim : "";
       progress.coinPurchaseReceipts = Array.isArray(progress.coinPurchaseReceipts) ? progress.coinPurchaseReceipts : [];
-      if (!hasIslandReplayVersion || toInt(progress.islandReplayVersion, 0) < 1) {
-        if (progress.bossDefeated.includes(2)) {
-          ["3", "4", "5"].forEach(function(islandId) { delete progress.islandLevels[islandId]; });
-          progress.bossDefeated = progress.bossDefeated.filter(function(islandId) { return toInt(islandId, -1) < 3; });
-          progress.unlockedIslands = progress.unlockedIslands.filter(function(islandId) {
-            var id = toInt(islandId, -1);
-            return id >= 0 && id <= 3;
-          });
-          if (!progress.unlockedIslands.includes(3)) progress.unlockedIslands.push(3);
-        }
-        progress.islandReplayVersion = 1;
-      }
       return progress;
+    }
+
+    function resetMapProgress(progress) {
+      progress.unlockedIslands = [0];
+      progress.islandLevels = {};
+      progress.bossDefeated = [];
     }
 
     function getAccountProgressCacheKey(userId) { return "lahistoria_progress_" + userId; }
@@ -2424,10 +2544,20 @@
     function renderIslands(state) {
       var adventureGrid = document.getElementById("islands-grid");
       var terrorGrid = document.getElementById("terror-islands-grid");
+      var winterGrid = document.getElementById("winter-islands-grid");
+      var elementalGrid = document.getElementById("elemental-islands-grid");
+      var mysteriesGrid = document.getElementById("mysteries-islands-grid");
       adventureGrid.innerHTML = "";
       terrorGrid.innerHTML = "";
+      winterGrid.innerHTML = "";
+      elementalGrid.innerHTML = "";
+      mysteriesGrid.innerHTML = "";
       ISLANDS.forEach(function(island) {
-        var grid = island.world === "terror" ? terrorGrid : adventureGrid;
+        var grid = island.world === "terror" ? terrorGrid
+          : island.world === "winter" ? winterGrid
+          : island.world === "elemental" ? elementalGrid
+          : island.world === "mysteries" ? mysteriesGrid
+          : adventureGrid;
         var unlocked  = state.progress.unlockedIslands.includes(island.id);
         var completed = state.progress.islandLevels[String(island.id)] || 0;
         var card = document.createElement("div");
@@ -2690,6 +2820,7 @@
       this.currentIsland   = 0;
       this.currentLevel    = 1;
       this.cemeterySpawnIndex = 0;
+      this.enemyVariantIndex = 0;
 
       this.player = {
         x: PLAYER_START.x, y: PLAYER_START.y,
@@ -2758,6 +2889,7 @@
       this.chestsCollectedThisLevel = 0;
       this.enemiesKilledThisLevel   = 0;
       this.cemeterySpawnIndex = 0;
+      this.enemyVariantIndex = 0;
       this.onKillsChange(this.enemiesKilledThisLevel);
       this.spawnTrees();
       for (var i = 0; i < GAMEPLAY.chestCount; i++) this.chests.push(this.spawnChest());
@@ -2842,7 +2974,13 @@
         for (var i = 0; i < this.trees.length; i++) {
           if (Math.hypot(x - this.trees[i].x, y - this.trees[i].y) < r + this.trees[i].radius + 14) { ok = false; break; }
         }
-        if (ok) this.trees.push({ x: x, y: y, radius: r, isTombstone: this.currentIsland === 4 || this.currentIsland === 5 });
+        if (ok) this.trees.push({
+          x: x,
+          y: y,
+          radius: r,
+          isTombstone: this.currentIsland === 4 || this.currentIsland === 5,
+          isSnowTree: ISLANDS[this.currentIsland] && ISLANDS[this.currentIsland].world === "winter"
+        });
       }
     };
 
@@ -2859,6 +2997,8 @@
         if (!this.isCirclePositionFree(x, y, radius, this.trees, 5)) continue;
         if (!this.isCirclePositionFree(x, y, radius, this.chests, 24)) continue;
         if (!this.isCirclePositionFree(x, y, radius, this.enemies, 10)) continue;
+        if (this.bossMode && this.boss && this.boss.alive &&
+            !this.isCirclePositionFree(x, y, radius, [this.boss], 8)) continue;
         return { x: x, y: y };
       }
       return this.findEnemySpawnPosition(radius);
@@ -2866,7 +3006,11 @@
 
     Game.prototype.spawnEnemy = function() {
       if (this.enemies.length >= GAMEPLAY.maxEnemies) return;
-      var profile = this.getEnemyProfile();
+      var profileSet = this.getEnemyProfile();
+      var profile = profileSet.variants
+        ? profileSet.variants[this.enemyVariantIndex % profileSet.variants.length]
+        : profileSet;
+      if (profileSet.variants) this.enemyVariantIndex++;
       var isCemeteryEnemy = !!profile.isCemeteryEnemy;
       var isVampireEnemy = !!profile.isVampire;
       var emergesFromGrave = isCemeteryEnemy || isVampireEnemy;
@@ -2891,6 +3035,17 @@
         zigzagAmp: profile.zigzagAmp || 0,
         zigzagFreq: profile.zigzagFreq || 0,
         zigzagPhase: Math.random() * Math.PI * 2,
+        type: profile.type || "",
+        isShooter: !!profile.isShooter,
+        shotCooldownMs: profile.shotCooldownMs || 0,
+        bulletSpeed: profile.bulletSpeed || 0,
+        bulletDamage: profile.bulletDamage || 0,
+        bulletColor: profile.bulletColor || "",
+        projectileType: profile.projectileType || "",
+        chargeSpeed: profile.chargeSpeed || 0,
+        chargeDurationMs: profile.chargeDurationMs || 0,
+        chargeCooldownMs: profile.chargeCooldownMs || 0,
+        nextChargeAt: Date.now() + (profile.chargeCooldownMs || 0),
         spawnedAt: Date.now(),
         isCemeteryEnemy: isCemeteryEnemy,
         isCemeteryEmerging: emergesFromGrave,
@@ -2940,6 +3095,8 @@
         if (!this.isCirclePositionFree(x, y, radius, this.trees, 8)) continue;
         if (!this.isCirclePositionFree(x, y, radius, this.chests, 24)) continue;
         if (!this.isCirclePositionFree(x, y, radius, this.enemies, 10)) continue;
+        if (this.bossMode && this.boss && this.boss.alive &&
+            !this.isCirclePositionFree(x, y, radius, [this.boss], 8)) continue;
         return { x: x, y: y };
       }
 
@@ -2949,6 +3106,8 @@
           if (!this.isCirclePositionFree(gx, gy, radius, this.trees, 8)) continue;
           if (!this.isCirclePositionFree(gx, gy, radius, this.chests, 24)) continue;
           if (!this.isCirclePositionFree(gx, gy, radius, this.enemies, 10)) continue;
+          if (this.bossMode && this.boss && this.boss.alive &&
+              !this.isCirclePositionFree(gx, gy, radius, [this.boss], 8)) continue;
           return { x: gx, y: gy };
         }
       }
@@ -3028,13 +3187,16 @@
       this.updatePlayer(dt);
       if (this.bossMode) {
         this.updateBoss(dt);
-        this.updateEnemyBullets(dt);
       } else {
         this.updateEnemySpawns();
         this.updateChests();
       }
-      this.updateBullets(dt);
+      if (!this.running) return;
       this.updateEnemies(dt);
+      if (!this.running) return;
+      this.updateEnemyBullets(dt);
+      this.updateBullets(dt);
+      if (!this.running) return;
       if (this.running) this.updateDynamites(Date.now());
       this.updateParticles();
       this.updateBloodStains(dt);
@@ -3056,6 +3218,42 @@
       moving.y = obstacle.y + (dy / distance) * minDistance;
     };
 
+    Game.prototype.moveCircleWithCollisions = function(moving, dx, dy, obstacles) {
+      var distance = Math.hypot(dx, dy);
+      var maxStep = Math.max(2, Math.min(12, moving.radius * 0.5));
+      var steps = Math.max(1, Math.ceil(distance / maxStep));
+      var stepX = dx / steps;
+      var stepY = dy / steps;
+      for (var step = 0; step < steps; step++) {
+        moving.x = clamp(moving.x + stepX, moving.radius, this.canvas.width - moving.radius);
+        moving.y = clamp(moving.y + stepY, moving.radius, this.canvas.height - moving.radius);
+        for (var pass = 0; pass < 2; pass++) {
+          for (var i = 0; i < obstacles.length; i++) {
+            if (obstacles[i] !== moving && obstacles[i].radius > 0) {
+              this.resolveCircleOverlap(moving, obstacles[i], stepX, stepY);
+            }
+          }
+          moving.x = clamp(moving.x, moving.radius, this.canvas.width - moving.radius);
+          moving.y = clamp(moving.y, moving.radius, this.canvas.height - moving.radius);
+        }
+      }
+    };
+
+    Game.prototype.getCircleImpactTime = function(startX, startY, moveX, moveY, target, projectileRadius) {
+      var offsetX = startX - target.x;
+      var offsetY = startY - target.y;
+      var radius = projectileRadius + target.radius;
+      var a = moveX * moveX + moveY * moveY;
+      var c = offsetX * offsetX + offsetY * offsetY - radius * radius;
+      if (c <= 0) return 0;
+      if (a === 0) return null;
+      var b = 2 * (offsetX * moveX + offsetY * moveY);
+      var discriminant = b * b - 4 * a * c;
+      if (discriminant < 0) return null;
+      var impactTime = (-b - Math.sqrt(discriminant)) / (2 * a);
+      return impactTime >= 0 && impactTime <= 1 ? impactTime : null;
+    };
+
     Game.prototype.updatePlayer = function(dt) {
       var dx = 0, dy = 0;
       if (this.keys.has("KeyW")) dy -= 1;
@@ -3067,21 +3265,15 @@
       if (dx !== 0 || dy !== 0) {
         var len = Math.hypot(dx, dy);
         var vel = this.player.speed * dt;
-        this.player.x += (dx / len) * vel;
-        this.player.y += (dy / len) * vel;
+        dx = (dx / len) * vel;
+        dy = (dy / len) * vel;
         this.player.dir = Math.atan2(dy, dx);
       }
-      this.player.x = clamp(this.player.x, this.player.radius, this.canvas.width  - this.player.radius);
-      this.player.y = clamp(this.player.y, this.player.radius, this.canvas.height - this.player.radius);
-      for (var ti = 0; ti < this.trees.length; ti++) {
-        this.resolveCircleOverlap(this.player, this.trees[ti], dx, dy);
-      }
-      for (var ei = 0; ei < this.enemies.length; ei++) {
-        this.resolveCircleOverlap(this.player, this.enemies[ei], dx, dy);
-      }
+      var obstacles = this.trees.concat(this.enemies);
       if (this.bossMode && this.boss && this.boss.alive) {
-        this.resolveCircleOverlap(this.player, this.boss, dx, dy);
+        obstacles.push(this.boss);
       }
+      this.moveCircleWithCollisions(this.player, dx, dy, obstacles);
     };
 
     Game.prototype.updateEnemySpawns = function() {
@@ -3101,73 +3293,83 @@
         var startX = b.x, startY = b.y;
         var moveX = Math.cos(b.dir) * b.speed * dt;
         var moveY = Math.sin(b.dir) * b.speed * dt;
-        b.x += moveX;
-        b.y += moveY;
-        var removed = false;
         var isBomb = b.type === "bomb";
-        var moveLengthSquared = moveX * moveX + moveY * moveY;
+        var impactTime = Infinity;
+        var impactType = "";
+        var impactTarget = null;
         for (var ti = 0; ti < this.trees.length; ti++) {
           var tree = this.trees[ti];
-          var radius = b.radius + tree.radius;
-          var offsetX = startX - tree.x, offsetY = startY - tree.y;
-          var closestT = moveLengthSquared > 0
-            ? clamp(-(offsetX * moveX + offsetY * moveY) / moveLengthSquared, 0, 1)
-            : 0;
-          var closestX = startX + moveX * closestT;
-          var closestY = startY + moveY * closestT;
-          if (Math.hypot(closestX - tree.x, closestY - tree.y) <= radius) {
-            b.x = closestX;
-            b.y = closestY;
-            this.bullets.splice(i, 1);
-            this.addParticles(b.x, b.y, isBomb ? "#f97316" : "#ff6b6b");
-            removed = true;
-            break;
+          var treeImpact = this.getCircleImpactTime(startX, startY, moveX, moveY, tree, b.radius);
+          if (treeImpact !== null && treeImpact < impactTime) {
+            impactTime = treeImpact;
+            impactType = "tree";
+            impactTarget = tree;
           }
         }
-        for (var e = this.enemies.length - 1; !removed && e >= 0; e--) {
+        for (var e = this.enemies.length - 1; e >= 0; e--) {
           var enemy = this.enemies[e];
           if (enemy.isGhost && getGhostOpacity(enemy, Date.now()) === 0) continue;
-          if (Math.hypot(b.x - enemy.x, b.y - enemy.y) <= b.radius + enemy.radius) {
+          var enemyImpact = this.getCircleImpactTime(startX, startY, moveX, moveY, enemy, b.radius);
+          if (enemyImpact !== null && enemyImpact < impactTime) {
+            impactTime = enemyImpact;
+            impactType = "enemy";
+            impactTarget = enemy;
+          }
+        }
+        var bossVisible = !this.boss || !this.bossConfig || this.bossConfig.type !== "ghost" || getGhostOpacity(this.boss, Date.now(), true) > 0;
+        if (this.bossMode && this.boss && this.boss.alive && bossVisible) {
+          var bossImpact = this.getCircleImpactTime(startX, startY, moveX, moveY, this.boss, b.radius);
+          if (bossImpact !== null && bossImpact < impactTime) {
+            impactTime = bossImpact;
+            impactType = "boss";
+            impactTarget = this.boss;
+          }
+        }
+
+        if (impactTarget) {
+          b.x = startX + moveX * impactTime;
+          b.y = startY + moveY * impactTime;
+          this.bullets.splice(i, 1);
+          if (impactType === "enemy") {
+            var hitEnemy = impactTarget;
             if (isBomb) {
-              this.enemies.splice(e, 1);
+              this.enemies.splice(this.enemies.indexOf(hitEnemy), 1);
               this.onCoinsEarned(GAMEPLAY.enemyKillReward, 'enemy');
-              this.addParticles(enemy.x, enemy.y, "#f97316");
+              this.addParticles(hitEnemy.x, hitEnemy.y, "#f97316");
               this.enemiesKilledThisLevel += 1;
               this.onKillsChange(this.enemiesKilledThisLevel);
               this.checkLevelComplete();
             } else {
-              enemy.health -= GAMEPLAY.bulletDamage;
-              if (enemy.health <= 0) {
-                this.enemies.splice(e, 1);
+              hitEnemy.health -= GAMEPLAY.bulletDamage;
+              if (hitEnemy.health <= 0) {
+                this.enemies.splice(this.enemies.indexOf(hitEnemy), 1);
                 this.onCoinsEarned(GAMEPLAY.enemyKillReward, 'enemy');
-                this.addParticles(enemy.x, enemy.y, "#fbbf24");
+                this.addParticles(hitEnemy.x, hitEnemy.y, "#fbbf24");
                 this.enemiesKilledThisLevel += 1;
                 this.onKillsChange(this.enemiesKilledThisLevel);
                 this.checkLevelComplete();
               }
             }
-            this.bullets.splice(i, 1);
             this.addParticles(b.x, b.y, isBomb ? "#f97316" : "#ff6b6b");
-            removed = true;
-            break;
+          } else if (impactType === "boss") {
+            this.boss.health -= isBomb ? GAMEPLAY.bombBossDamage : GAMEPLAY.bulletDamage;
+            this.addParticles(this.boss.x + (Math.random()-0.5)*40, this.boss.y + (Math.random()-0.5)*40, "#f97316");
+            this.onBossHealthChange(this.boss.health, this.boss.maxHealth);
+            if (this.boss.health <= 0) {
+              this.boss.alive = false;
+              for (var p = 0; p < 5; p++) this.addParticles(this.boss.x+(Math.random()-0.5)*90, this.boss.y+(Math.random()-0.5)*90, "#fbbf24");
+              this.stop();
+              this.onBossDefeated();
+            }
+          } else {
+            this.addParticles(b.x, b.y, isBomb ? "#f97316" : "#ff6b6b");
           }
+          continue;
         }
-        var bossVisible = !this.boss || !this.bossConfig || this.bossConfig.type !== "ghost" || getGhostOpacity(this.boss, Date.now(), true) > 0;
-        if (!removed && this.bossMode && this.boss && this.boss.alive && bossVisible &&
-            Math.hypot(b.x - this.boss.x, b.y - this.boss.y) <= b.radius + this.boss.radius) {
-          this.bullets.splice(i, 1);
-          removed = true;
-          this.boss.health -= isBomb ? GAMEPLAY.bombBossDamage : GAMEPLAY.bulletDamage;
-          this.addParticles(this.boss.x + (Math.random()-0.5)*40, this.boss.y + (Math.random()-0.5)*40, "#f97316");
-          this.onBossHealthChange(this.boss.health, this.boss.maxHealth);
-          if (this.boss.health <= 0) {
-            this.boss.alive = false;
-            for (var p = 0; p < 5; p++) this.addParticles(this.boss.x+(Math.random()-0.5)*90, this.boss.y+(Math.random()-0.5)*90, "#fbbf24");
-            this.stop();
-            this.onBossDefeated();
-          }
-        }
-        if (!removed && (b.x < 0 || b.y < 0 || b.x > this.canvas.width || b.y > this.canvas.height)) {
+
+        b.x = startX + moveX;
+        b.y = startY + moveY;
+        if (b.x < 0 || b.y < 0 || b.x > this.canvas.width || b.y > this.canvas.height) {
           this.bullets.splice(i, 1);
         }
       }
@@ -3180,9 +3382,10 @@
         if (e.isCemeteryEmerging && now - e.emergesAt < CEMETERY_EMERGENCE_MS) continue;
         var dx = this.player.x - e.x, dy = this.player.y - e.y;
         var dist = Math.hypot(dx, dy);
+        var moveX = 0, moveY = 0, mvx = 0, mvy = 0;
         if (dist > 0) {
-          var mvx = dx / dist;
-          var mvy = dy / dist;
+          mvx = dx / dist;
+          mvy = dy / dist;
           if (e.movementType === "zigzag") {
             var px = -mvy;
             var py = mvx;
@@ -3193,22 +3396,37 @@
             mvx /= mlen;
             mvy /= mlen;
           }
-          e.x += mvx * e.speed * dt;
-          e.y += mvy * e.speed * dt;
-          if (e.isZombie && now >= (e.nextBloodAt || 0)) {
-            e.nextBloodAt = now + 300;
-            this.addBloodStain(e.x - mvx * e.radius * 0.6, e.y - mvy * e.radius * 0.6, Math.max(2.5, e.radius * 0.22));
+          var enemySpeed = e.speed;
+          if (e.movementType === "charge") {
+            if (!e.chargeUntil && now >= (e.nextChargeAt || e.spawnedAt + e.chargeCooldownMs)) {
+              e.chargeDirectionX = mvx;
+              e.chargeDirectionY = mvy;
+              e.chargeUntil = now + (e.chargeDurationMs || 500);
+              e.nextChargeAt = now + (e.chargeCooldownMs || 2400);
+            }
+            if (e.chargeUntil && now < e.chargeUntil) {
+              mvx = e.chargeDirectionX;
+              mvy = e.chargeDirectionY;
+              enemySpeed = e.chargeSpeed || e.speed * 3;
+            } else if (e.chargeUntil) {
+              e.chargeUntil = 0;
+            }
           }
+          moveX = mvx * enemySpeed * dt;
+          moveY = mvy * enemySpeed * dt;
         }
-        for (var ti = 0; ti < this.trees.length; ti++) {
-          var tr = this.trees[ti];
-          var tdx = e.x - tr.x, tdy = e.y - tr.y;
-          var td  = Math.hypot(tdx, tdy);
-          var mnD = e.radius + tr.radius;
-          if (td < mnD && td > 0) { e.x = tr.x + (tdx / td) * mnD; e.y = tr.y + (tdy / td) * mnD; }
+        var obstacles = this.trees.concat([this.player]);
+        for (var otherIndex = 0; otherIndex < this.enemies.length; otherIndex++) {
+          if (otherIndex !== i) obstacles.push(this.enemies[otherIndex]);
         }
-        this.resolveCircleOverlap(e, this.player);
-        if (e.isShooter && this.bossConfig && now - e.lastShotAt >= (e.shotCooldownMs || this.bossConfig.miniShotCooldownMs)) {
+        if (this.bossMode && this.boss && this.boss.alive) obstacles.push(this.boss);
+        this.moveCircleWithCollisions(e, moveX, moveY, obstacles);
+        if (dist > 0 && e.isZombie && now >= (e.nextBloodAt || 0)) {
+          e.nextBloodAt = now + 300;
+          this.addBloodStain(e.x - mvx * e.radius * 0.6, e.y - mvy * e.radius * 0.6, Math.max(2.5, e.radius * 0.22));
+        }
+        var shotCooldownMs = e.shotCooldownMs || (this.bossConfig && this.bossConfig.miniShotCooldownMs) || 0;
+        if (e.isShooter && shotCooldownMs > 0 && now - (e.lastShotAt || e.spawnedAt || 0) >= shotCooldownMs) {
           e.lastShotAt = now;
           var sdx = this.player.x - e.x, sdy = this.player.y - e.y;
           this.enemyBullets.push({
@@ -3217,8 +3435,9 @@
             dir: Math.atan2(sdy, sdx),
             speed: e.bulletSpeed || this.bossConfig.miniBulletSpeed,
             radius: 5,
-            damage: e.bulletDamage || this.bossConfig.miniBulletDamage,
-            color: e.bulletColor || "#fb923c"
+            damage: e.bulletDamage || (this.bossConfig && this.bossConfig.miniBulletDamage) || 1,
+            color: e.bulletColor || "#fb923c",
+            projectileType: e.projectileType || ""
           });
         }
         if (Math.hypot(this.player.x - e.x, this.player.y - e.y) <= this.player.radius + e.radius) {
@@ -3407,7 +3626,7 @@
       this.drawChests(now);
       this.drawEnemies();
       this.drawBullets();
-      if (this.bossMode) this.drawEnemyBullets();
+      this.drawEnemyBullets();
       this.drawPlayer();
       this.drawParticles();
       this.drawDamageTexts();
@@ -3487,11 +3706,23 @@
 
     Game.prototype.drawBackground = function() {
       var ctx = this.ctx;
-      var hauntedForest = this.currentIsland >= 3;
+      var island = ISLANDS[this.currentIsland] || {};
+      var hauntedForest = island.world === "terror";
+      var themeColors = {
+        snow: ["#d9eff8", "rgba(55,105,130,0.10)"],
+        ice: ["#b8e4f2", "rgba(45,105,135,0.12)"],
+        crystal: ["#243b55", "rgba(165,243,252,0.12)"],
+        volcano: ["#42251e", "rgba(251,146,60,0.10)"],
+        storm: ["#26394c", "rgba(147,197,253,0.10)"],
+        ruins: ["#164e55", "rgba(94,234,212,0.10)"],
+        gears: ["#39464a", "rgba(203,213,225,0.10)"],
+        void: ["#17122d", "rgba(192,132,252,0.12)"]
+      };
+      var palette = themeColors[island.theme];
       var lighthouseNight = this.currentIsland === 5;
-      ctx.fillStyle = lighthouseNight ? "#101620" : hauntedForest ? "#111b18" : "#2d6a4f";
+      ctx.fillStyle = palette ? palette[0] : lighthouseNight ? "#101620" : hauntedForest ? "#111b18" : "#2d6a4f";
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-      ctx.strokeStyle = lighthouseNight ? "rgba(171,190,209,0.045)" : hauntedForest ? "rgba(167,190,177,0.035)" : "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = palette ? palette[1] : lighthouseNight ? "rgba(171,190,209,0.045)" : hauntedForest ? "rgba(167,190,177,0.035)" : "rgba(255,255,255,0.08)";
       ctx.lineWidth = 1;
       for (var x = 0; x <= this.canvas.width; x += GAMEPLAY.worldGrid) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, this.canvas.height); ctx.stroke();
@@ -3499,15 +3730,36 @@
       for (var y = 0; y <= this.canvas.height; y += GAMEPLAY.worldGrid) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(this.canvas.width, y); ctx.stroke();
       }
+      if (island.world === "winter") {
+        var drift = Date.now() * 0.015;
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        for (var flake = 0; flake < 54; flake++) {
+          var snowX = (flake * 197 + 31) % this.canvas.width;
+          var snowY = (flake * 113 + drift) % this.canvas.height;
+          ctx.beginPath(); ctx.arc(snowX, snowY, flake % 5 === 0 ? 2 : 1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     };
 
     Game.prototype.drawTrees = function() {
       var ctx = this.ctx;
-      var hauntedForest = this.currentIsland >= 3;
+      var island = ISLANDS[this.currentIsland] || {};
+      var hauntedForest = island.world === "terror";
       for (var i = 0; i < this.trees.length; i++) {
         var t = this.trees[i], x = t.x, y = t.y, r = t.radius;
         if (t.isLighthouse) {
           this.drawLighthouse(ctx, t);
+          continue;
+        }
+        if (t.isSnowTree) {
+          ctx.fillStyle = "rgba(36,68,82,0.22)";
+          ctx.beginPath(); ctx.ellipse(x + 5, y + r * 0.62, r * 0.9, r * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#346b52";
+          ctx.beginPath(); ctx.moveTo(x, y - r * 1.35); ctx.lineTo(x - r, y + r * 0.7); ctx.lineTo(x + r, y + r * 0.7); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, y - r * 0.62); ctx.lineTo(x - r * 1.25, y + r * 1.05); ctx.lineTo(x + r * 1.25, y + r * 1.05); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f4fbff"; ctx.lineWidth = 5; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(x - r * 0.62, y - r * 0.15); ctx.lineTo(x, y - r * 0.88); ctx.lineTo(x + r * 0.54, y - r * 0.08); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x - r * 0.78, y + r * 0.65); ctx.lineTo(x, y - r * 0.12); ctx.lineTo(x + r * 0.82, y + r * 0.72); ctx.stroke();
           continue;
         }
         if (t.isTombstone) {
@@ -3665,7 +3917,9 @@
       var now = Date.now();
       for (var i = 0; i < this.enemies.length; i++) {
         var e = this.enemies[i];
-        if (e.isGhost) {
+        if (e.type) {
+          this.drawExpansionEnemy(ctx, e);
+        } else if (e.isGhost) {
           var opacity = getGhostOpacity(e, now);
           if (opacity === 0) continue;
           this.drawGhost(ctx, e, false, opacity);
@@ -3699,6 +3953,70 @@
         ctx.fillStyle = "#22c55e";
         ctx.fillRect(e.x - barW / 2, e.y - 22, barW * (e.health / e.maxHealth), 3);
       }
+    };
+
+    Game.prototype.drawExpansionEnemy = function(ctx, enemy) {
+      var r = enemy.radius;
+      ctx.save();
+      ctx.translate(enemy.x, enemy.y);
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.beginPath(); ctx.ellipse(2, r * 0.72, r * 0.88, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (enemy.type === "snowman") {
+        ctx.fillStyle = "#f4fbff";
+        ctx.beginPath(); ctx.arc(0, r * 0.34, r * 0.62, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -r * 0.38, r * 0.43, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#b91c1c"; ctx.fillRect(-r * 0.48, -r * 0.08, r * 0.96, r * 0.16);
+        ctx.fillStyle = "#1f2937"; ctx.fillRect(-r * 0.34, -r * 0.94, r * 0.68, r * 0.17);
+        ctx.fillRect(-r * 0.2, -r * 1.3, r * 0.4, r * 0.4);
+        ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.moveTo(0, -r * 0.38); ctx.lineTo(r * 0.52, -r * 0.25); ctx.lineTo(0, -r * 0.14); ctx.closePath(); ctx.fill();
+      } else if (enemy.type === "reindeer") {
+        ctx.fillStyle = enemy.color;
+        ctx.beginPath(); ctx.ellipse(0, r * 0.25, r * 0.78, r * 0.48, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(r * 0.48, -r * 0.42, r * 0.38, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#6b422d"; ctx.lineWidth = 2.5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(r * 0.45, -r * 0.7); ctx.lineTo(r * 0.24, -r * 1.12); ctx.lineTo(r * 0.18, -r * 1.32);
+        ctx.moveTo(r * 0.24, -r * 1.12); ctx.lineTo(r * 0.02, -r * 1.2);
+        ctx.moveTo(r * 0.62, -r * 0.7); ctx.lineTo(r * 0.82, -r * 1.08); ctx.lineTo(r * 0.88, -r * 1.28);
+        ctx.moveTo(r * 0.82, -r * 1.08); ctx.lineTo(r * 1.02, -r * 1.16); ctx.stroke();
+        ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(r * 0.76, -r * 0.42, r * 0.09, 0, Math.PI * 2); ctx.fill();
+      } else if (enemy.type === "elf" || enemy.type === "toySoldier" || enemy.type === "gingerbread") {
+        ctx.fillStyle = enemy.type === "gingerbread" ? "#a85e2a" : enemy.color;
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = enemy.type === "gingerbread" ? "#fff7ed" : "#f8fafc";
+        ctx.beginPath(); ctx.arc(-r * 0.23, -r * 0.08, r * 0.09, 0, Math.PI * 2); ctx.arc(r * 0.23, -r * 0.08, r * 0.09, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-r * 0.3, r * 0.35); ctx.lineTo(0, r * 0.48); ctx.lineTo(r * 0.3, r * 0.35); ctx.stroke();
+        if (enemy.type === "elf") {
+          ctx.fillStyle = "#b91c1c"; ctx.beginPath(); ctx.moveTo(-r * 0.68, -r * 0.42); ctx.lineTo(r * 0.08, -r * 1.42); ctx.lineTo(r * 0.58, -r * 0.36); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#fef3c7"; ctx.beginPath(); ctx.arc(r * 0.08, -r * 1.42, r * 0.12, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = enemy.color;
+        if (enemy.type === "crystalWasp" || enemy.type === "ashBat" || enemy.type === "voidWisp" || enemy.type === "electricRay") {
+          ctx.globalAlpha = 0.7;
+          ctx.beginPath(); ctx.ellipse(-r * 0.58, 0, r * 0.58, r * 0.24, -0.5, 0, Math.PI * 2); ctx.ellipse(r * 0.58, 0, r * 0.58, r * 0.24, 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2); ctx.fill();
+        if (enemy.type === "basaltGolem" || enemy.type === "mossGuardian" || enemy.type === "hermitCrab" || enemy.type === "clockworkCrawler") {
+          ctx.strokeStyle = "rgba(15,23,42,0.55)"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-r * 0.5, -r * 0.35); ctx.lineTo(r * 0.18, r * 0.1); ctx.lineTo(-r * 0.1, r * 0.62); ctx.stroke();
+        }
+        if (enemy.type === "crystalLizard" || enemy.type === "ruinEel") {
+          ctx.beginPath(); ctx.ellipse(-r * 0.72, r * 0.16, r * 0.55, r * 0.2, -0.3, 0, Math.PI * 2); ctx.fill();
+        }
+        if (enemy.isShooter) {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(r * 0.16, -r * 0.12, r * 0.1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      if (enemy.type !== "snowman" && enemy.type !== "reindeer") {
+        ctx.fillStyle = "#172033";
+        ctx.beginPath(); ctx.arc(-r * 0.22, -r * 0.12, Math.max(1.4, r * 0.08), 0, Math.PI * 2); ctx.arc(r * 0.22, -r * 0.12, Math.max(1.4, r * 0.08), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     };
 
     Game.prototype.drawVampire = function(ctx, vampire) {
@@ -3976,6 +4294,8 @@
         lastMeleeAt: now,
         lastCannonAt: now - (config.cannonCooldownMs || 2500) + 1200,
         lastTentacleAt: now - (config.tentacleSpawnMs || 2000),
+        lastChargeAt: now,
+        lastContactAt: now,
         patrolDir: Math.random() > 0.5 ? 1 : -1,
         alive: true
       };
@@ -3985,16 +4305,97 @@
       if (!this.boss || !this.boss.alive) return;
       var now = Date.now();
       var type = this.bossConfig.type || "tank";
+      var startX = this.boss.x;
+      var startY = this.boss.y;
       if (type === "pirate") this.updateBossPirate(dt, now);
       else if (type === "kraken") this.updateBossKraken(dt, now);
       else if (type === "zombie") this.updateBossZombie(dt, now);
       else if (type === "vampire") this.updateBossZombie(dt, now);
       else if (type === "ghost") this.updateBossGhost(dt, now);
+      else if (type === "expansion") this.updateBossExpansion(dt, now);
       else this.updateBossTank(dt, now);
-      this.resolveCircleOverlap(this.boss, this.player);
-      this.boss.x = clamp(this.boss.x, this.boss.radius, this.canvas.width - this.boss.radius);
-      this.boss.y = clamp(this.boss.y, this.boss.radius, this.canvas.height - this.boss.radius);
+      var moveX = this.boss.x - startX;
+      var moveY = this.boss.y - startY;
+      this.boss.x = startX;
+      this.boss.y = startY;
+      var obstacles = this.trees.concat([this.player], this.enemies);
+      this.moveCircleWithCollisions(this.boss, moveX, moveY, obstacles);
       this.updateTentacles(dt, now);
+    };
+
+    Game.prototype.updateBossExpansion = function(dt, now) {
+      var boss = this.boss;
+      var config = this.bossConfig;
+      var dx = this.player.x - boss.x;
+      var dy = this.player.y - boss.y;
+      var distance = Math.hypot(dx, dy) || 1;
+      var directionX = dx / distance;
+      var directionY = dy / distance;
+
+      if (config.behavior === "patrol") {
+        boss.x += boss.patrolDir * boss.speed * 2.2 * dt;
+        if (boss.x <= boss.radius + 20) { boss.x = boss.radius + 20; boss.patrolDir = 1; }
+        if (boss.x >= this.canvas.width - boss.radius - 20) { boss.x = this.canvas.width - boss.radius - 20; boss.patrolDir = -1; }
+        boss.y += (this.canvas.height * 0.32 + Math.sin(now * 0.002) * 55 - boss.y) * Math.min(1, dt * 2);
+      } else if (config.behavior === "charge") {
+        if (!boss.chargeUntil && now - boss.lastChargeAt >= config.chargeCooldownMs) {
+          boss.chargeDirectionX = directionX;
+          boss.chargeDirectionY = directionY;
+          boss.chargeUntil = now + config.chargeDurationMs;
+          boss.lastChargeAt = now;
+        }
+        if (boss.chargeUntil && now < boss.chargeUntil) {
+          boss.x += boss.chargeDirectionX * config.chargeSpeed * dt;
+          boss.y += boss.chargeDirectionY * config.chargeSpeed * dt;
+        } else {
+          if (boss.chargeUntil) boss.chargeUntil = 0;
+          boss.x += directionX * boss.speed * dt;
+          boss.y += directionY * boss.speed * dt;
+        }
+      } else {
+        var moveDirection = config.behavior === "retreat" && distance < config.keepDistance ? -1 : 1;
+        boss.x += directionX * boss.speed * dt * moveDirection;
+        boss.y += directionY * boss.speed * dt * moveDirection;
+      }
+
+      if (now - boss.lastShotAt >= config.shotCooldownMs) {
+        boss.lastShotAt = now;
+        var directions = [];
+        var aim = Math.atan2(this.player.y - boss.y, this.player.x - boss.x);
+        if (config.attackPattern === "radial") {
+          for (var radial = 0; radial < 6; radial++) directions.push(radial * Math.PI / 3 + now * 0.00015);
+        } else if (config.attackPattern === "fan") {
+          directions = [aim - 0.24, aim, aim + 0.24];
+        } else {
+          directions = [aim];
+        }
+        for (var shot = 0; shot < directions.length; shot++) {
+          this.enemyBullets.push({
+            x: boss.x + Math.cos(directions[shot]) * boss.radius * 0.72,
+            y: boss.y + Math.sin(directions[shot]) * boss.radius * 0.72,
+            dir: directions[shot],
+            speed: config.projectileSpeed,
+            radius: config.projectileType === "snowball" ? 9 : 7,
+            damage: config.projectileDamage,
+            color: config.projectileColor,
+            projectileType: config.projectileType || ""
+          });
+        }
+      }
+
+      if (now - boss.lastSpawnAt >= config.spawnIntervalMs) {
+        boss.lastSpawnAt = now;
+        this.spawnEnemy();
+      }
+
+      if (distance <= boss.radius + this.player.radius + 2 && now - boss.lastContactAt >= 1000) {
+        boss.lastContactAt = now;
+        this.player.health = Math.max(0, this.player.health - config.contactDamage);
+        this.onHealthChange(this.player.health, this.player.maxHealth);
+        this.onDamage(config.contactDamage);
+        this.addParticles(this.player.x, this.player.y, config.projectileColor);
+        if (this.player.health <= 0) { this.stop(); this.onGameOver(); }
+      }
     };
 
     Game.prototype.updateBossZombie = function(dt, now) {
@@ -4227,12 +4628,13 @@
     };
 
     Game.prototype.spawnKrakenFish = function() {
-      var margin = 30;
       var radius = this.bossConfig.fishRadius;
       var health = this.bossConfig.fishHealth;
+      var spawnPos = this.findEnemySpawnPosition(radius);
+      if (!spawnPos) return;
       this.enemies.push({
-        x: rand(margin, this.canvas.width - margin),
-        y: rand(margin, this.canvas.height - margin),
+        x: spawnPos.x,
+        y: spawnPos.y,
         radius: radius,
         health: health,
         maxHealth: health,
@@ -4251,9 +4653,21 @@
       var radius = options.radius || this.bossConfig.miniRadius;
       var health = options.health || this.bossConfig.miniHealth;
       var sr = this.boss.radius + radius + 28;
+      var spawnPos = null;
+      var obstacles = this.trees.concat([this.player, this.boss], this.enemies);
+      for (var attempt = 0; attempt < 12; attempt++) {
+        var spawnAngle = angle + attempt * Math.PI / 6;
+        var x = clamp(this.boss.x + Math.cos(spawnAngle) * sr, radius + 8, this.canvas.width - radius - 8);
+        var y = clamp(this.boss.y + Math.sin(spawnAngle) * sr, radius + 8, this.canvas.height - radius - 8);
+        if (this.isCirclePositionFree(x, y, radius, obstacles, 8)) {
+          spawnPos = { x: x, y: y };
+          break;
+        }
+      }
+      if (!spawnPos) return;
       this.enemies.push({
-        x: this.boss.x + Math.cos(angle) * sr,
-        y: this.boss.y + Math.sin(angle) * sr,
+        x: spawnPos.x,
+        y: spawnPos.y,
         radius: radius,
         health: health,
         maxHealth: health,
@@ -4286,38 +4700,39 @@
           moveX = Math.cos(b.dir) * b.speed * dt;
           moveY = Math.sin(b.dir) * b.speed * dt;
         }
-        b.x += moveX;
-        b.y += moveY;
-        var moveLengthSquared = moveX * moveX + moveY * moveY;
-        var blockedByTree = false;
+        var impactTime = Infinity;
+        var hitPlayer = false;
         for (var ti = 0; ti < this.trees.length; ti++) {
           var tree = this.trees[ti];
-          var radius = b.radius + tree.radius;
-          var offsetX = startX - tree.x, offsetY = startY - tree.y;
-          var closestT = moveLengthSquared > 0
-            ? clamp(-(offsetX * moveX + offsetY * moveY) / moveLengthSquared, 0, 1)
-            : 0;
-          var closestX = startX + moveX * closestT;
-          var closestY = startY + moveY * closestT;
-          if (Math.hypot(closestX - tree.x, closestY - tree.y) <= radius) {
-            b.x = closestX;
-            b.y = closestY;
-            this.enemyBullets.splice(i, 1);
-            this.addParticles(b.x, b.y, b.color || "#a7f3d0");
-            blockedByTree = true;
-            break;
+          var treeImpact = this.getCircleImpactTime(startX, startY, moveX, moveY, tree, b.radius);
+          if (treeImpact !== null && treeImpact < impactTime) {
+            impactTime = treeImpact;
+            hitPlayer = false;
           }
         }
-        if (blockedByTree) continue;
-        if (b.x < -20 || b.y < -20 || b.x > this.canvas.width + 20 || b.y > this.canvas.height + 20) {
-          this.enemyBullets.splice(i, 1); continue;
+        var playerImpact = this.getCircleImpactTime(startX, startY, moveX, moveY, this.player, b.radius);
+        if (playerImpact !== null && playerImpact < impactTime) {
+          impactTime = playerImpact;
+          hitPlayer = true;
         }
-        if (Math.hypot(this.player.x - b.x, this.player.y - b.y) <= this.player.radius + b.radius) {
+        if (impactTime !== Infinity) {
+          b.x = startX + moveX * impactTime;
+          b.y = startY + moveY * impactTime;
           this.enemyBullets.splice(i, 1);
-          this.player.health = Math.max(0, this.player.health - (b.damage || this.bossConfig.miniBulletDamage));
+          if (!hitPlayer) {
+            this.addParticles(b.x, b.y, b.color || "#a7f3d0");
+            continue;
+          }
+          this.player.health = Math.max(0, this.player.health - (b.damage || (this.bossConfig && this.bossConfig.miniBulletDamage) || 1));
           this.onHealthChange(this.player.health, this.player.maxHealth);
           this.addParticles(this.player.x, this.player.y, "#ef4444");
           if (this.player.health <= 0) { this.stop(); this.onGameOver(); return; }
+          continue;
+        }
+        b.x = startX + moveX;
+        b.y = startY + moveY;
+        if (b.x < -20 || b.y < -20 || b.x > this.canvas.width + 20 || b.y > this.canvas.height + 20) {
+          this.enemyBullets.splice(i, 1); continue;
         }
       }
     };
@@ -4329,11 +4744,246 @@
       else if (type === "kraken") this.drawBossKraken();
       else if (type === "zombie") this.drawZombie(this.ctx, this.boss);
       else if (type === "vampire") this.drawVampire(this.ctx, this.boss);
+      else if (type === "expansion") this.drawExpansionBoss();
       else if (type === "ghost") {
         var opacity = getGhostOpacity(this.boss, Date.now(), true);
         if (opacity > 0) this.drawGhost(this.ctx, this.boss, true, opacity);
       }
       else this.drawBossTank();
+    };
+
+    Game.prototype.drawExpansionBoss = function() {
+      var ctx = this.ctx;
+      var boss = this.boss;
+      var config = this.bossConfig;
+      var r = boss.radius;
+      ctx.save();
+      ctx.translate(boss.x, boss.y);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+
+      function polygon(points, fill, stroke, width) {
+        ctx.beginPath();
+        ctx.moveTo(points[0][0] * r, points[0][1] * r);
+        for (var i = 1; i < points.length; i++) ctx.lineTo(points[i][0] * r, points[i][1] * r);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = width || 2;
+          ctx.stroke();
+        }
+      }
+
+      function line(points, color, width) {
+        ctx.beginPath();
+        ctx.moveTo(points[0][0] * r, points[0][1] * r);
+        for (var i = 1; i < points.length; i++) ctx.lineTo(points[i][0] * r, points[i][1] * r);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+
+      function ellipse(x, y, radiusX, radiusY, fill, stroke) {
+        ctx.beginPath();
+        ctx.ellipse(x * r, y * r, radiusX * r, radiusY * r, 0, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      function circle(x, y, radius, fill, stroke) {
+        ctx.beginPath();
+        ctx.arc(x * r, y * r, radius * r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      function gear(x, y, outer, inner, teeth, fill, stroke) {
+        var points = [];
+        for (var i = 0; i < teeth * 2; i++) {
+          var angle = i * Math.PI / teeth;
+          var radius = i % 2 === 0 ? outer : inner;
+          points.push([x + Math.cos(angle) * radius, y + Math.sin(angle) * radius]);
+        }
+        polygon(points, fill, stroke, 2);
+        circle(x, y, outer * 0.34, "#1e293b", stroke);
+      }
+
+      ellipse(0.06, 0.67, 1.02, 0.3, "rgba(0,0,0,0.32)");
+
+      if (config.visual === "snowman") {
+        line([[-0.38, -0.14], [-0.74, -0.47], [-1.04, -0.42], [-1.18, -0.6]], "#68452d", 5);
+        line([[0.38, -0.14], [0.72, -0.5], [1.01, -0.42], [1.15, -0.58]], "#68452d", 5);
+        line([[-0.92, -0.45], [-0.99, -0.7]], "#68452d", 3);
+        line([[0.9, -0.46], [0.96, -0.72]], "#68452d", 3);
+        circle(0, 0.3, 0.69, "#e8f7ff", "#9ac8d5");
+        circle(0, -0.48, 0.49, "#f5fcff", "#9ac8d5");
+        circle(0, -1.08, 0.34, "#f5fcff", "#9ac8d5");
+        polygon([[-0.43, -0.2], [0.43, -0.2], [0.48, 0.02], [-0.4, 0.02]], "#b91c1c", "#7f1d1d", 2);
+        polygon([[0.24, -0.12], [0.48, -0.08], [0.86, 0.3], [0.64, 0.28]], "#991b1b", "#7f1d1d", 2);
+        polygon([[-0.45, -1.39], [0.4, -1.39], [0.32, -1.24], [-0.4, -1.24]], "#1f2937");
+        polygon([[-0.29, -1.72], [0.27, -1.72], [0.22, -1.38], [-0.25, -1.38]], "#273449");
+        ellipse(0, -1.72, 0.38, 0.08, "#1f2937");
+        circle(-0.13, -1.1, 0.045, "#111827");
+        circle(0.13, -1.1, 0.045, "#111827");
+        polygon([[0, -1.03], [0.48, -0.91], [0, -0.82]], "#f97316");
+        circle(-0.04, -0.28, 0.045, "#111827");
+        circle(0.04, -0.03, 0.045, "#111827");
+        circle(0.02, 0.22, 0.05, "#111827");
+        circle(0.02, 0.48, 0.05, "#111827");
+        line([[-0.17, -0.91], [-0.46, -0.84]], "#d8eff7", 2);
+      } else if (config.visual === "reindeer") {
+        line([[-0.42, 0.3], [-0.5, 0.78], [-0.68, 0.95]], "#5a3825", 7);
+        line([[-0.05, 0.37], [-0.02, 0.8], [-0.18, 0.98]], "#5a3825", 7);
+        line([[0.35, 0.3], [0.46, 0.78], [0.62, 0.94]], "#5a3825", 7);
+        line([[0.63, 0.16], [0.78, 0.58], [0.94, 0.72]], "#5a3825", 7);
+        line([[-0.75, 0.96], [-0.55, 0.96]], "#241b19", 5);
+        line([[-0.25, 0.99], [-0.05, 0.99]], "#241b19", 5);
+        line([[0.55, 0.95], [0.75, 0.95]], "#241b19", 5);
+        line([[0.85, 0.73], [1.04, 0.73]], "#241b19", 5);
+        ellipse(-0.06, 0.13, 0.78, 0.48, "#8b542f", "#57351f");
+        polygon([[0.24, 0.08], [0.48, -0.7], [0.83, -0.58], [0.67, 0.17]], "#9a6038", "#57351f", 3);
+        ellipse(0.68, -0.66, 0.42, 0.34, "#9a6038", "#57351f");
+        polygon([[0.42, -0.85], [0.3, -1.18], [0.59, -0.97]], "#b86f48");
+        polygon([[0.77, -0.88], [1.03, -1.08], [0.88, -0.66]], "#b86f48");
+        line([[0.52, -0.85], [0.39, -1.25], [0.19, -1.39], [0.08, -1.62]], "#f2d0a6", 5);
+        line([[0.39, -1.25], [0.63, -1.38], [0.69, -1.58]], "#f2d0a6", 5);
+        line([[0.8, -0.86], [0.96, -1.22], [1.18, -1.31], [1.28, -1.52]], "#f2d0a6", 5);
+        line([[0.96, -1.22], [0.81, -1.42], [0.83, -1.62]], "#f2d0a6", 5);
+        circle(0.84, -0.68, 0.045, "#17202a");
+        ellipse(1.02, -0.52, 0.15, 0.12, "#653b2b");
+        circle(1.15, -0.53, 0.1, "#ef4444", "#fecaca");
+        polygon([[-0.04, -0.19], [0.45, -0.3], [0.59, -0.12], [0.05, 0.02]], "#b91c1c", "#641e24", 2);
+        line([[-0.4, -0.28], [-0.8, -0.61]], "#d7b78a", 3);
+      } else if (config.visual === "ice") {
+        line([[-0.44, -0.25], [-0.94, 0.02], [-1.22, -0.25]], "#67e8f9", 12);
+        line([[0.44, -0.24], [0.93, 0.03], [1.19, -0.25]], "#67e8f9", 12);
+        polygon([[-0.52, 0.76], [-0.68, 0.34], [-0.45, -0.18], [-0.29, -0.57], [-0.1, -0.84], [0, -1.2], [0.12, -0.81], [0.38, -0.5], [0.56, -0.09], [0.66, 0.34], [0.49, 0.76], [0.2, 0.62], [0, 0.87], [-0.25, 0.62]], "#155e75", "#a5f3fc", 3);
+        polygon([[-0.39, 0.38], [-0.24, -0.34], [-0.05, -0.62], [-0.02, 0.69]], "#0e7490");
+        polygon([[0.38, 0.38], [0.21, -0.28], [0.08, -0.62], [0.04, 0.67]], "#22d3ee");
+        polygon([[-0.25, -0.79], [0, -1.21], [0.23, -0.79], [0.16, -0.45], [-0.16, -0.45]], "#bae6fd", "#67e8f9", 2);
+        polygon([[-0.35, -0.88], [-0.55, -1.22], [-0.3, -1.08], [-0.15, -1.42], [0, -1.02], [0.15, -1.42], [0.3, -1.08], [0.55, -1.22], [0.35, -0.88]], "#2563eb", "#a5f3fc", 2);
+        circle(-0.11, -0.61, 0.045, "#fff");
+        circle(0.11, -0.61, 0.045, "#fff");
+        line([[-0.72, 0.38], [-0.94, 0.7], [-0.93, 1.12]], "#dbeafe", 5);
+        polygon([[-1.08, 0.88], [-0.93, 0.52], [-0.78, 0.88], [-0.93, 1.18]], "#67e8f9", "#e0f2fe", 2);
+      } else if (config.visual === "crystal") {
+        line([[-0.42, -0.03], [-0.94, -0.52], [-1.27, -0.49], [-1.42, -0.75]], "#7c3aed", 6);
+        line([[-0.94, -0.52], [-1.12, -0.16]], "#67e8f9", 4);
+        line([[0.42, -0.03], [0.94, -0.52], [1.27, -0.49], [1.42, -0.75]], "#7c3aed", 6);
+        line([[0.94, -0.52], [1.12, -0.16]], "#67e8f9", 4);
+        line([[-0.5, 0.13], [-0.95, 0.55], [-1.12, 0.96]], "#8b5cf6", 7);
+        line([[0.5, 0.13], [0.95, 0.55], [1.12, 0.96]], "#8b5cf6", 7);
+        polygon([[-0.46, 0.52], [-0.56, -0.06], [-0.27, -0.58], [0, -0.82], [0.28, -0.58], [0.57, -0.06], [0.45, 0.52], [0, 0.86]], "#164e63", "#a5f3fc", 4);
+        polygon([[-0.27, -0.58], [0, -1.38], [0.28, -0.58], [0, -0.82]], "#22d3ee", "#cffafe", 2);
+        polygon([[-0.56, -0.06], [-1.08, -0.88], [-0.42, -0.57], [-0.2, 0.1]], "#67e8f9", "#e0f2fe", 2);
+        polygon([[0.56, -0.06], [1.08, -0.88], [0.42, -0.57], [0.2, 0.1]], "#8b5cf6", "#ddd6fe", 2);
+        polygon([[-0.42, 0.4], [-0.85, 1.02], [-0.4, 0.86]], "#a5f3fc");
+        polygon([[0.42, 0.4], [0.85, 1.02], [0.4, 0.86]], "#c4b5fd");
+        circle(-0.16, -0.19, 0.055, "#fff");
+        circle(0.16, -0.19, 0.055, "#fff");
+        line([[-0.24, 0.03], [0, 0.16], [0.24, 0.03]], "#f0abfc", 3);
+      } else if (config.visual === "basalt") {
+        polygon([[-0.76, 0.64], [-0.95, 0.25], [-0.78, -0.2], [-0.48, -0.34], [-0.56, -0.78], [-0.24, -1.02], [0.22, -0.98], [0.52, -0.66], [0.49, -0.27], [0.82, -0.04], [0.73, 0.51], [0.35, 0.77], [-0.08, 0.65], [-0.41, 0.82]], "#57534e", "#292524", 4);
+        polygon([[-0.5, -0.34], [-0.23, -0.82], [0.1, -0.67], [0.23, -0.27], [-0.08, 0.02]], "#78716c", "#44403c", 2);
+        polygon([[0.2, -0.65], [0.45, -0.44], [0.52, -0.05], [0.2, 0.18], [0.1, -0.24]], "#44403c");
+        polygon([[-0.75, -0.2], [-1.1, -0.08], [-1.2, 0.42], [-0.92, 0.72], [-0.55, 0.51], [-0.48, 0.08]], "#78716c", "#292524", 3);
+        polygon([[0.6, -0.16], [0.98, -0.33], [1.2, 0.05], [1.05, 0.55], [0.72, 0.68], [0.48, 0.32]], "#57534e", "#292524", 3);
+        polygon([[-0.48, 0.55], [-0.37, 0.94], [-0.51, 1.15], [-0.05, 1.15], [0.02, 0.68]], "#44403c", "#292524", 3);
+        polygon([[0.18, 0.67], [0.43, 0.96], [0.32, 1.16], [0.82, 1.16], [0.63, 0.55]], "#57534e", "#292524", 3);
+        polygon([[-0.42, -0.79], [-0.57, -1.2], [-0.17, -0.95]], "#292524");
+        polygon([[0.28, -0.88], [0.62, -1.18], [0.53, -0.7]], "#292524");
+        line([[-0.35, -0.42], [-0.08, -0.18], [-0.25, 0.08], [0.02, 0.32], [-0.12, 0.65]], "#fb923c", 6);
+        line([[0.3, -0.55], [0.12, -0.25], [0.39, -0.03], [0.25, 0.28], [0.48, 0.51]], "#fbbf24", 5);
+        polygon([[-0.38, -0.53], [-0.11, -0.6], [0.02, -0.48], [-0.12, -0.37]], "#fef3c7");
+        polygon([[0.12, -0.56], [0.4, -0.59], [0.48, -0.42], [0.22, -0.37]], "#fef3c7");
+        line([[-0.24, -0.14], [0, -0.06], [0.24, -0.15]], "#1c1917", 4);
+      } else if (config.visual === "storm") {
+        polygon([[-0.38, -0.16], [-0.86, -0.72], [-1.48, -0.87], [-1.19, -0.26], [-1.48, -0.34], [-0.93, 0.25], [-0.48, 0.34]], "#475569", "#1e293b", 3);
+        polygon([[0.38, -0.16], [0.86, -0.72], [1.48, -0.87], [1.19, -0.26], [1.48, -0.34], [0.93, 0.25], [0.48, 0.34]], "#475569", "#1e293b", 3);
+        polygon([[-0.65, -0.45], [-0.35, -0.72], [0, -0.55], [0.35, -0.72], [0.65, -0.45], [0.5, 0.42], [0, 0.76], [-0.5, 0.42]], "#334155", "#0f172a", 4);
+        polygon([[-0.4, -0.48], [0, -1.12], [0.44, -0.48], [0.32, 0.1], [0, 0.32], [-0.32, 0.1]], "#64748b", "#cbd5e1", 3);
+        polygon([[-0.36, -0.9], [-0.7, -1.25], [-0.19, -1.17], [0, -1.55], [0.18, -1.14], [0.72, -1.27], [0.34, -0.82]], "#fde047", "#a16207", 3);
+        polygon([[-0.3, -0.13], [0, -0.28], [0.3, -0.13], [0, 0.13]], "#facc15", "#fef3c7", 2);
+        polygon([[-0.68, -0.05], [-0.98, 0.19], [-0.91, 0.47], [-0.65, 0.33]], "#94a3b8");
+        polygon([[0.68, -0.05], [0.98, 0.19], [0.91, 0.47], [0.65, 0.33]], "#94a3b8");
+        line([[0.92, -0.1], [1.13, 0.2], [0.95, 0.43], [1.18, 0.73]], "#facc15", 6);
+        polygon([[1.18, 0.58], [1.03, 0.92], [1.29, 0.79], [1.15, 1.14], [1.48, 0.69], [1.25, 0.75]], "#fde047", "#fef9c3", 2);
+        circle(-0.15, -0.29, 0.05, "#fef9c3");
+        circle(0.15, -0.29, 0.05, "#fef9c3");
+      } else if (config.visual === "oracle") {
+        ctx.strokeStyle = "#0f766e";
+        ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.moveTo(-0.34 * r, 0.2 * r); ctx.bezierCurveTo(-0.55 * r, 0.55 * r, -1.02 * r, 0.18 * r, -1.13 * r, 0.74 * r); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-0.16 * r, 0.32 * r); ctx.bezierCurveTo(-0.4 * r, 0.8 * r, -0.65 * r, 0.74 * r, -0.54 * r, 1.2 * r); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0.1 * r, 0.3 * r); ctx.bezierCurveTo(0.22 * r, 0.76 * r, 0.62 * r, 0.56 * r, 0.55 * r, 1.15 * r); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0.34 * r, 0.18 * r); ctx.bezierCurveTo(0.68 * r, 0.55 * r, 0.96 * r, 0.22 * r, 1.14 * r, 0.7 * r); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-0.65 * r, 0.14 * r);
+        ctx.quadraticCurveTo(-0.72 * r, -0.65 * r, 0, -0.88 * r);
+        ctx.quadraticCurveTo(0.72 * r, -0.65 * r, 0.65 * r, 0.14 * r);
+        ctx.lineTo(0.37 * r, 0.45 * r); ctx.lineTo(-0.37 * r, 0.45 * r); ctx.closePath();
+        ctx.fillStyle = "#0f766e"; ctx.fill();
+        ctx.strokeStyle = "#99f6e4"; ctx.lineWidth = 4; ctx.stroke();
+        polygon([[-0.55, -0.47], [-0.88, -0.91], [-0.39, -0.74]], "#fb7185", "#fecdd3", 2);
+        polygon([[0.55, -0.47], [0.88, -0.91], [0.39, -0.74]], "#fb7185", "#fecdd3", 2);
+        polygon([[-0.32, -0.45], [0, -0.72], [0.32, -0.45], [0.24, -0.14], [-0.24, -0.14]], "#115e59", "#5eead4", 2);
+        circle(-0.18, -0.26, 0.08, "#fb7185", "#fff1f2");
+        circle(0.18, -0.26, 0.08, "#fb7185", "#fff1f2");
+        line([[-0.4, 0.53], [-0.55, 0.71]], "#5eead4", 3);
+        line([[0.4, 0.53], [0.55, 0.71]], "#5eead4", 3);
+      } else if (config.visual === "gear") {
+        line([[-0.62, -0.18], [-0.96, 0.05], [-1.14, 0.42]], "#64748b", 12);
+        line([[0.62, -0.18], [0.96, 0.05], [1.14, 0.42]], "#64748b", 12);
+        polygon([[-0.52, -0.54], [0.52, -0.54], [0.62, 0.29], [0.38, 0.65], [-0.38, 0.65], [-0.62, 0.29]], "#475569", "#0f172a", 4);
+        polygon([[-0.34, -0.39], [0.34, -0.39], [0.42, 0.16], [0, 0.4], [-0.42, 0.16]], "#1e293b", "#94a3b8", 3);
+        gear(0, 0.01, 0.25, 0.2, 8, "#f59e0b", "#fde68a");
+        polygon([[-0.37, -0.58], [-0.32, -0.98], [-0.14, -1.16], [0.28, -1.13], [0.42, -0.88], [0.35, -0.54]], "#64748b", "#1e293b", 3);
+        polygon([[-0.14, -1.14], [0, -1.45], [0.18, -1.15]], "#fbbf24", "#fef3c7", 2);
+        circle(-0.16, -0.82, 0.05, "#fef3c7");
+        circle(0.16, -0.82, 0.05, "#fef3c7");
+        gear(-0.99, 0.42, 0.23, 0.17, 7, "#94a3b8", "#334155");
+        gear(0.99, 0.42, 0.23, 0.17, 7, "#94a3b8", "#334155");
+        line([[-0.3, 0.62], [-0.42, 1.03], [-0.67, 1.12]], "#64748b", 13);
+        line([[0.3, 0.62], [0.42, 1.03], [0.67, 1.12]], "#64748b", 13);
+        polygon([[-0.79, 1.02], [-0.4, 1.02], [-0.34, 1.2], [-0.88, 1.2]], "#334155");
+        polygon([[0.37, 1.02], [0.78, 1.02], [0.88, 1.2], [0.34, 1.2]], "#334155");
+        circle(-0.42, -0.04, 0.035, "#f8fafc");
+        circle(0.42, -0.04, 0.035, "#f8fafc");
+      } else if (config.visual === "void") {
+        ctx.beginPath();
+        ctx.moveTo(-1.35 * r, -0.22 * r);
+        ctx.quadraticCurveTo(-0.82 * r, -1.26 * r, 0, -0.78 * r);
+        ctx.quadraticCurveTo(0.95 * r, -1.36 * r, 1.36 * r, -0.12 * r);
+        ctx.quadraticCurveTo(0.85 * r, 0.12 * r, 0.44 * r, 0.6 * r);
+        ctx.quadraticCurveTo(0, 1.13 * r, -0.45 * r, 0.58 * r);
+        ctx.quadraticCurveTo(-0.91 * r, 0.18 * r, -1.35 * r, -0.22 * r);
+        ctx.closePath();
+        ctx.fillStyle = "#4c1d95"; ctx.fill();
+        ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 5; ctx.stroke();
+        polygon([[-0.74, -0.31], [-0.28, -0.52], [0, -0.23], [0.28, -0.52], [0.73, -0.31], [0.4, 0.16], [0, 0.38], [-0.42, 0.12]], "#111827", "#a78bfa", 3);
+        polygon([[-1.17, -0.19], [-1.58, -0.55], [-1.39, 0.02], [-1.61, 0.32], [-1.03, 0.19]], "#7e22ce", "#e9d5ff", 2);
+        polygon([[1.17, -0.18], [1.58, -0.54], [1.39, 0.03], [1.63, 0.33], [1.04, 0.18]], "#7e22ce", "#e9d5ff", 2);
+        ctx.strokeStyle = "#e9d5ff"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(0, -0.08 * r, 1.65 * r, 0.68 * r, -0.12, 0, Math.PI * 2); ctx.stroke();
+        polygon([[-0.1, -0.17], [0, -0.48], [0.1, -0.17], [0.43, -0.06], [0.1, 0.05], [0, 0.37], [-0.1, 0.05], [-0.43, -0.06]], "#f5d0fe");
+        circle(-0.2, -0.19, 0.045, "#fff");
+        circle(0.2, -0.19, 0.045, "#fff");
+        line([[0, 0.55], [0.16, 0.85], [-0.04, 1.04], [0.25, 1.28]], "#c084fc", 5);
+      }
+
+      ctx.restore();
     };
 
     Game.prototype.drawBossTank = function() {
@@ -4620,6 +5270,15 @@
       var ctx = this.ctx;
       for (var i = 0; i < this.enemyBullets.length; i++) {
         var b = this.enemyBullets[i];
+        if (b.projectileType === "snowball") {
+          ctx.fillStyle = "#f8fdff";
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath(); ctx.arc(b.x - b.radius * 0.3, b.y - b.radius * 0.32, b.radius * 0.22, 0, Math.PI * 2); ctx.fill();
+          continue;
+        }
         ctx.fillStyle = b.color || "#fb923c";
         ctx.shadowColor = b.isGhostBolt || b.isBloodBolt ? b.color : "transparent";
         ctx.shadowBlur = b.isBloodBolt ? 16 : b.isGhostBolt ? 12 : 0;
@@ -4830,6 +5489,10 @@
         if (currentLevel > prev) {
           state.progress.islandLevels[String(currentIsland)] = currentLevel;
         }
+        state.progress.highestLevel = Math.max(
+          state.progress.highestLevel || 0,
+          currentIsland * 10 + currentLevel
+        );
         var isLastLevel = currentLevel >= island.levels;
         if (isLastLevel && BOSS_CONFIGS[currentIsland]) {
           saveState(state);
@@ -4873,7 +5536,7 @@
       game.levelEnemyDamage = ISLANDS[islandIdx].enemyDamage === undefined
         ? GAMEPLAY.enemyDamage + islandIdx
         : ISLANDS[islandIdx].enemyDamage;
-      game.levelTreeCount   = (islandIdx >= 3 ? 12 : 4) + (levelNum - 1) * 2;
+      game.levelTreeCount   = ((ISLANDS[islandIdx].treeBase || (islandIdx >= 3 ? 12 : 4)) + (levelNum - 1) * 2);
       game.replayMode = levelNum <= (state.progress.islandLevels[String(islandIdx)] || 0);
       hideLevelComplete();
       setGameMessage("");
@@ -5077,14 +5740,11 @@
 
     document.getElementById("btn-confirm-ok").addEventListener("click", function() {
       document.getElementById("confirm-modal").classList.add("hidden");
-      Object.keys(STORAGE_KEYS).forEach(function(k) { localStorage.removeItem(STORAGE_KEYS[k]); });
-      state = loadState();
-      if (onlineWallet) updateWalletBalance(onlineWallet);
-      game.player.health = game.player.maxHealth;
+      resetMapProgress(state.progress);
       saveState(state);
-      saveOnlineInventory();
       if (onlineSession) saveOnlineProgressCheckpoint();
       syncUI();
+      renderIslands(state);
       setStoreMessage("");
     });
 
